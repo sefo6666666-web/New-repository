@@ -874,10 +874,37 @@
     background: linear-gradient(rgba(240,168,50,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(240,168,50,0.045) 1px, transparent 1px), #070a16;
     background-size: 48px 48px, 48px 48px, auto; }
   #penIntro #pi-bar { position:absolute; top:0; left:0; height:3px; background:#f0a832; width:0%; }
-  #penIntro #pi-name { position:absolute; top:18px; left:22px; color:#e8e4da; font-size:13px; letter-spacing:2px; line-height:1.4; }
+  #penIntro #pi-name { display:none; position:absolute; top:18px; left:22px; color:#e8e4da; font-size:13px; letter-spacing:2px; line-height:1.4; }
   #penIntro #pi-name small { color:#8a8676; letter-spacing:1px; }
-  #penIntro #pi-hud { position:absolute; bottom:18px; left:22px; color:#8a8676; font-size:12px; letter-spacing:1px; line-height:1.4; }
+  #penIntro #pi-hud { display:none; position:absolute; bottom:18px; left:22px; color:#8a8676; font-size:12px; letter-spacing:1px; line-height:1.4; }
   #penIntro svg { position:absolute; inset:0; width:100%; height:100%; max-width:none; }
+
+  /* ---------- v6: luxury motion layer ---------- */
+  .lx-stagger > *{ opacity:0; transform:translateY(22px); transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); transition-delay:var(--lx-d, 0s); }
+  .lx-stagger.lx-in > *{ opacity:1; transform:translateY(0); }
+  @media (hover:hover) and (pointer:fine){
+    nav.links a{ position:relative; }
+    nav.links a::after{ content:""; position:absolute; left:0; right:100%; bottom:-4px; height:1px; background:var(--gold); transition:right .35s cubic-bezier(.16,1,.3,1); }
+    nav.links a:hover::after, nav.links a.active::after{ right:0; }
+    .service-card{ transition:transform .45s cubic-bezier(.16,1,.3,1), box-shadow .45s; }
+    .service-card:hover{ transform:translateY(-6px); box-shadow:0 18px 50px rgba(0,0,0,.5), inset 0 0 0 1px rgba(240,168,50,.35); }
+    .project-figure img, .social-card img, .deck-preview img, .manip-stage img, .reel-item img{ transition:transform .8s cubic-bezier(.16,1,.3,1), filter .8s; }
+    .project-figure:hover img, .social-card:hover img, .deck-preview:hover img, .manip-stage:hover img, .reel-item:hover img{ transform:scale(1.045); filter:brightness(1.06); }
+    .btn-primary, .btn-ghost, .behance-link, .contact-links a, .manip-toggle, .deck-open{ position:relative; overflow:hidden; }
+    .btn-primary::after, .btn-ghost::after, .behance-link::after, .contact-links a::after, .manip-toggle::after, .deck-open::after{ content:""; position:absolute; top:0; bottom:0; left:-80%; width:45%; background:linear-gradient(105deg, transparent, rgba(255,255,255,.28), transparent); transform:skewX(-20deg); transition:left .6s cubic-bezier(.16,1,.3,1); pointer-events:none; }
+    .btn-primary:hover::after, .btn-ghost:hover::after, .behance-link:hover::after, .contact-links a:hover::after, .manip-toggle:hover::after, .deck-open:hover::after{ left:130%; }
+    .social-card, .project-figure{ transition:transform .5s cubic-bezier(.16,1,.3,1); }
+    .social-card:hover, .project-figure:hover{ transform:translateY(-5px); }
+  }
+  .lx-press{ transition:transform .12s ease-out !important; }
+  .lx-press.lx-down{ transform:scale(.96) !important; }
+  .lx-ripple{ position:absolute; border-radius:50%; background:rgba(255,255,255,.35); transform:scale(0); animation:lxRipple .6s ease-out forwards; pointer-events:none; }
+  @keyframes lxRipple{ to{ transform:scale(2.6); opacity:0; } }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--gold); outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce){
+    .lx-stagger > *{ opacity:1 !important; transform:none !important; transition:none !important; }
+    .lx-ripple{ display:none; }
+  }
 </style>
 
 <meta name="description" content="SEIFSIDE — Brand & Creative Designer specializing in brand identity, creative direction, campaign design and visual systems.">
@@ -1486,6 +1513,10 @@
     </div>
 
     <form class="contact-form reveal" id="contactForm">
+      <input type="hidden" name="_subject" value="New project inquiry — SEIFSIDE site">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
       <div class="cf-row">
         <div class="cf-field"><label>Name</label><input type="text" name="name" required></div>
         <div class="cf-field"><label>Email</label><input type="email" name="email" required></div>
@@ -1499,7 +1530,7 @@
       </div>
       <div class="cf-field"><label>Message</label><textarea name="message" rows="4" required></textarea></div>
       <button type="submit" class="btn-primary magnetic" style="border:0; cursor:pointer; margin-top:10px;">Send Message</button>
-      <p class="cf-note">This opens your email app with the details pre-filled — nothing is sent from the site itself yet.</p>
+      <p class="cf-note" id="cfNote">Sends straight to my inbox — I usually reply within 24 hours.</p>
     </form>
 
     <p class="fine">Thanks for watching. <a href="#top">Back to top ↑</a></p>
@@ -1738,24 +1769,35 @@
     });
   })();
 
-  // ---------- Contact form: build a pre-filled mailto (no backend available) ----------
+  // ---------- Contact form: AJAX delivery via FormSubmit relay ----------
   (function(){
     const form = document.getElementById('contactForm');
     if(!form) return;
-    form.addEventListener('submit', (e) => {
+    const note = document.getElementById('cfNote');
+    const btn = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const data = new FormData(form);
-      const name = data.get('name') || '';
-      const email = data.get('email') || '';
-      const company = data.get('company') || '';
-      const projectType = data.get('projectType') || '';
-      const budget = data.get('budget') || '';
-      const message = data.get('message') || '';
-      const subject = encodeURIComponent(`New project inquiry — ${name}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\nCompany: ${company}\nProject Type: ${projectType}\nBudget: ${budget}\n\nMessage:\n${message}`
-      );
-      window.location.href = `mailto:seiffahmedd11@gmail.com?subject=${subject}&body=${body}`;
+      const origText = btn.textContent;
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/seiffahmedd11@gmail.com', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
+        if(!res.ok) throw new Error('bad status');
+        const data = await res.json();
+        if(data.success === 'false') throw new Error('rejected');
+        form.reset();
+        if(note) note.textContent = 'Sent — talk soon.';
+        btn.textContent = 'Sent';
+        setTimeout(() => { btn.textContent = origText; btn.disabled = false; }, 4000);
+      } catch(err) {
+        if(note) note.innerHTML = 'Could not send right now — email me directly: <a href="mailto:seiffahmedd11@gmail.com" style="color:var(--gold);">seiffahmedd11@gmail.com</a>';
+        btn.textContent = origText;
+        btn.disabled = false;
+      }
     });
   })();
 
@@ -1774,6 +1816,67 @@
       }
     });
   });
+</script>
+
+<script>
+/* ---------- v6: luxury motion layer ---------- */
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // staggered reveals for grid groups
+  var groups = document.querySelectorAll('.reel-row, .services-grid, .social-grid, .kpi-dash, .contact-links, .tags');
+  groups.forEach(function(g){
+    g.classList.add('lx-stagger');
+    var kids = g.children;
+    for(var i=0;i<kids.length;i++){ kids[i].style.setProperty('--lx-d', Math.min(i*0.06, 0.6) + 's'); }
+  });
+  var staggerObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('lx-in'); staggerObs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  groups.forEach(function(g){ staggerObs.observe(g); });
+  if(reduceMotion){ groups.forEach(function(g){ g.classList.add('lx-in'); }); }
+
+  // hero content gentle fade/lift on scroll
+  var heroContent = document.querySelector('.hero-content');
+  var heroSection = document.querySelector('.hero');
+  if(heroContent && heroSection && !reduceMotion){
+    var ticking = false;
+    var par = function(){
+      var vh = window.innerHeight;
+      var rel = window.scrollY - heroSection.offsetTop;
+      if(rel > -vh && rel < vh*1.2){
+        var y = Math.max(0, rel);
+        heroContent.style.transform = 'translateY(' + (y*-0.08).toFixed(1) + 'px)';
+        heroContent.style.opacity = Math.max(0, 1 - y/(vh*0.85)).toFixed(3);
+      }
+      ticking = false;
+    };
+    window.addEventListener('scroll', function(){ if(!ticking){ requestAnimationFrame(par); ticking=true; } }, {passive:true});
+  }
+
+  // click feedback: press scale + ripple
+  var pressables = document.querySelectorAll('.btn-primary, .btn-ghost, .behance-link, .contact-links a, .manip-toggle, .deck-open, .service-card, .social-card, .nav-toggle');
+  pressables.forEach(function(el){
+    el.classList.add('lx-press');
+    el.addEventListener('pointerdown', function(ev){
+      el.classList.add('lx-down');
+      if(reduceMotion) return;
+      var rect = el.getBoundingClientRect();
+      var size = Math.max(rect.width, rect.height);
+      var r = document.createElement('span');
+      r.className = 'lx-ripple';
+      r.style.width = r.style.height = size + 'px';
+      r.style.left = (ev.clientX - rect.left - size/2) + 'px';
+      r.style.top = (ev.clientY - rect.top - size/2) + 'px';
+      if(getComputedStyle(el).position === 'static'){ el.style.position = 'relative'; }
+      el.appendChild(r);
+      setTimeout(function(){ r.remove(); }, 650);
+    });
+    ['pointerup','pointerleave','pointercancel'].forEach(function(t){
+      el.addEventListener(t, function(){ el.classList.remove('lx-down'); });
+    });
+  });
+})();
 </script>
 </body>
 </html>
