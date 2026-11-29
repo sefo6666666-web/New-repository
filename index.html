@@ -1146,6 +1146,11 @@
   .meteor::after{ content:''; position:absolute; right:-1px; top:-1.5px; width:4px; height:4px; border-radius:50%; background:#fff; box-shadow:0 0 8px 2px rgba(255,225,170,.8); }
   @keyframes meteorFly{ 0%{ opacity:0; transform:rotate(var(--ang)) translateX(0); } 8%{ opacity:.9; } 100%{ opacity:0; transform:rotate(var(--ang)) translateX(var(--dist)); } }
   @media (prefers-reduced-motion: reduce){ .meteor{ display:none; } }
+
+  /* ---------- v28: mobile fit (no horizontal overflow) ---------- */
+  html,body{ max-width:100%; overflow-x:hidden; overflow-x:clip; }
+  .strat-note span{ white-space:normal; }
+  @media (max-width:720px){ .strat-note span{ letter-spacing:.16em; line-height:1.5; } }
 </style>
 
 <meta name="description" content="SEIFSIDE — Brand & Creative Designer specializing in brand identity, creative direction, campaign design and visual systems.">
