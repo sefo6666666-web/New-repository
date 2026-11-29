@@ -1151,6 +1151,38 @@
   html,body{ max-width:100%; overflow-x:hidden; overflow-x:clip; }
   .strat-note span{ white-space:normal; }
   @media (max-width:720px){ .strat-note span{ letter-spacing:.16em; line-height:1.5; } }
+
+  /* ---------- v29: branding featured + more work, portal intro ---------- */
+  .more-work-bar{ display:flex; justify-content:center; padding:44px 0 6px; }
+  .more-work-btn{ background:transparent; border:1px solid rgba(240,168,50,.5); color:var(--gold); padding:14px 28px; font-family:'Space Grotesk',sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; cursor:pointer; display:flex; flex-direction:column; gap:6px; align-items:center; transition:background .4s, border-color .4s, transform .4s; }
+  .more-work-btn em{ font-style:normal; font-size:10px; letter-spacing:.14em; color:var(--muted); }
+  .more-work-btn:hover{ background:rgba(240,168,50,.08); border-color:var(--gold); transform:translateY(-3px); }
+  .more-work-btn[aria-expanded="true"] span::after{ content:' \2013 hide'; }
+  .more-work[hidden]{ display:none; }
+  .more-work .reveal{ opacity:1; transform:none; }
+  #penIntro{ height:170vh; }
+  .splash.portal{ background:#050711; }
+  .splash.portal .pt-grid{ position:absolute; inset:0; background-image:linear-gradient(rgba(240,168,50,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(240,168,50,.06) 1px,transparent 1px); background-size:56px 56px; }
+  .splash.portal .pt-stage{ position:relative; display:flex; flex-direction:column; align-items:center; z-index:2; }
+  .splash.portal svg{ width:clamp(150px,22vw,230px); height:auto; overflow:visible; transform-origin:53% 50%; will-change:transform; }
+  .splash.portal .pt-draw{ fill:none; stroke:#fff; stroke-width:3; stroke-dasharray:1500; stroke-dashoffset:1500; animation:ptDraw 1s cubic-bezier(.5,0,.3,1) .1s forwards; }
+  .splash.portal .pt-fill{ fill:#fff; opacity:0; animation:ptFill .4s ease 1.05s forwards; }
+  .splash.portal .pt-cur{ opacity:0; animation:ptCur 1.05s linear .1s forwards; }
+  @keyframes ptDraw{ to{ stroke-dashoffset:0; } }
+  @keyframes ptFill{ to{ opacity:1; } }
+  @keyframes ptCur{ 0%{opacity:1} 92%{opacity:1} 100%{opacity:0} }
+  .splash.portal .pt-bar{ width:180px; height:2px; background:rgba(255,255,255,.12); margin-top:28px; overflow:hidden; }
+  .splash.portal .pt-bar i{ display:block; height:100%; width:0; background:var(--gold); box-shadow:0 0 12px rgba(240,168,50,.7); transition:width .35s ease; }
+  .splash.portal .pt-skip{ position:absolute; right:26px; bottom:26px; z-index:5; background:none; border:1px solid rgba(255,255,255,.2); color:var(--muted); font:500 11px 'Space Grotesk',sans-serif; letter-spacing:.2em; padding:9px 14px; cursor:pointer; opacity:0; animation:ptSkip .4s ease .5s forwards; }
+  @keyframes ptSkip{ to{ opacity:1; } }
+  .splash.portal.zoom svg{ transition:transform .85s cubic-bezier(.7,0,.9,.4); transform:scale(46); }
+  .splash.portal.zoom .pt-bar, .splash.portal.zoom .pt-skip{ opacity:0; transition:opacity .2s; }
+  .splash.portal.zoom{ transition:opacity .35s ease .6s; opacity:0; }
+
+  .proj-grid .more-work-bar{ grid-column:1/-1; padding:0; }
+  .proj-grid .more-work{ grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:64px 56px; }
+  .proj-grid .more-work[hidden]{ display:none; }
+  @media (max-width:900px){ .proj-grid .more-work{ grid-template-columns:1fr; gap:48px; } }
 </style>
 
 <meta name="description" content="SEIFSIDE — Brand & Creative Designer specializing in brand identity, creative direction, campaign design and visual systems.">
@@ -1165,19 +1197,13 @@
 <div id="cursorGlow"></div>
 
 
-<div class="splash" id="splash">
-  <div class="splash-grid"></div><div class="splash-orbit"></div>
-  <div class="splash-cross"></div><div class="splash-cross vertical"></div>
-  <div class="splash-corner tl"></div><div class="splash-corner tr"></div>
-  <div class="splash-corner bl"></div><div class="splash-corner br"></div>
-  <div class="splash-scan"></div>
-  <div class="splash-center">
-    <div class="splash-logo"><img src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='30%2027%20533%20500'%3E%3Cpath%20fill='%23ffffff'%20d='M%20421.19%20301.92%20C%20374.13%20306.82%20338.65%20326.38%20357.46%20370.78%20L%20387.68%20442.14%20C%20410.24%20495.41%20382.15%20521.35%20374.93%20509.74%20L%20320.70%20422.47%20C%20285.46%20365.77%20251.50%20359.30%20204.70%20390.53%20L%20145.53%20430.04%20C%20121.44%20446.11%20115.63%20429.57%20136.13%20399.69%20L%20171.04%20348.84%20C%20194.01%20315.36%20174.31%20295.67%20137.51%20279.95%20L%2096.89%20262.59%20C%2072.52%20252.18%2038.78%20217.46%2052.84%20207.70%20C%2066.62%20198.12%20144.06%20231.05%20210.53%20240.79%20C%20236.31%20244.57%20262.30%20238.40%20239.44%20189.98%20L%20221.20%20151.34%20C%20202.27%20111.26%20340.36%2035.21%20328.61%2060.75%20L%20322.56%2073.90%20C%20311.68%2097.54%20302.09%20120.88%20296.32%20146.39%20L%20282.86%20205.90%20C%20272.92%20249.82%20249.94%20272.51%20192.30%20280.95%20L%20216.94%20288.52%20C%20244.83%20297.10%20276.57%20321.82%20291.94%20345.31%20L%20331.62%20406.00%20L%20321.94%20367.13%20C%20308.62%20313.69%20333.21%20289.56%20372.70%20281.64%20L%20395.69%20277.03%20C%20313.78%20271.42%20263.13%20235.03%20316.73%20114.67%20L%20319.96%20174.44%20C%20322.93%20229.47%20360.75%20257.86%20427.29%20242.40%20L%20503.39%20224.73%20L%20538.30%20218.46%20C%20546.25%20217.04%20552.76%20221.93%20547.37%20227.86%20L%20508.00%20271.18%20L%20495.33%20283.60%20C%20487.66%20291.11%20477.88%20296.03%20467.05%20297.16%20L%20421.19%20301.92%20Z'/%3E%3C/svg%3E" alt="SEIFSIDE star mark"></div>
-    <div class="splash-word-line"><span class="sw-text">SEIFSIDE</span></div>
-    <span class="splash-role">BRAND &amp; CREATIVE DESIGNER</span>
-    <span class="splash-kicker">IDENTITY · CAMPAIGNS · VISUAL SYSTEMS</span>
+<div class="splash portal" id="splash">
+  <div class="pt-grid"></div>
+  <div class="pt-stage">
+    <svg id="ptSvg" viewBox="19 32 551 547" aria-hidden="true"><path class="pt-fill" d="M 421.19 301.92 C 374.13 306.82 338.65 326.38 357.46 370.78 L 387.68 442.14 C 410.24 495.41 382.15 521.35 374.93 509.74 L 320.70 422.47 C 285.46 365.77 251.50 359.30 204.70 390.53 L 145.53 430.04 C 121.44 446.11 115.63 429.57 136.13 399.69 L 171.04 348.84 C 194.01 315.36 174.31 295.67 137.51 279.95 L 96.89 262.59 C 72.52 252.18 38.78 217.46 52.84 207.70 C 66.62 198.12 144.06 231.05 210.53 240.79 C 236.31 244.57 262.30 238.40 239.44 189.98 L 221.20 151.34 C 202.27 111.26 340.36 35.21 328.61 60.75 L 322.56 73.90 C 311.68 97.54 302.09 120.88 296.32 146.39 L 282.86 205.90 C 272.92 249.82 249.94 272.51 192.30 280.95 L 216.94 288.52 C 244.83 297.10 276.57 321.82 291.94 345.31 L 331.62 406.00 L 321.94 367.13 C 308.62 313.69 333.21 289.56 372.70 281.64 L 395.69 277.03 C 313.78 271.42 263.13 235.03 316.73 114.67 L 319.96 174.44 C 322.93 229.47 360.75 257.86 427.29 242.40 L 503.39 224.73 L 538.30 218.46 C 546.25 217.04 552.76 221.93 547.37 227.86 L 508.00 271.18 L 495.33 283.60 C 487.66 291.11 477.88 296.03 467.05 297.16 L 421.19 301.92 Z"/><path class="pt-draw" d="M 421.19 301.92 C 374.13 306.82 338.65 326.38 357.46 370.78 L 387.68 442.14 C 410.24 495.41 382.15 521.35 374.93 509.74 L 320.70 422.47 C 285.46 365.77 251.50 359.30 204.70 390.53 L 145.53 430.04 C 121.44 446.11 115.63 429.57 136.13 399.69 L 171.04 348.84 C 194.01 315.36 174.31 295.67 137.51 279.95 L 96.89 262.59 C 72.52 252.18 38.78 217.46 52.84 207.70 C 66.62 198.12 144.06 231.05 210.53 240.79 C 236.31 244.57 262.30 238.40 239.44 189.98 L 221.20 151.34 C 202.27 111.26 340.36 35.21 328.61 60.75 L 322.56 73.90 C 311.68 97.54 302.09 120.88 296.32 146.39 L 282.86 205.90 C 272.92 249.82 249.94 272.51 192.30 280.95 L 216.94 288.52 C 244.83 297.10 276.57 321.82 291.94 345.31 L 331.62 406.00 L 321.94 367.13 C 308.62 313.69 333.21 289.56 372.70 281.64 L 395.69 277.03 C 313.78 271.42 263.13 235.03 316.73 114.67 L 319.96 174.44 C 322.93 229.47 360.75 257.86 427.29 242.40 L 503.39 224.73 L 538.30 218.46 C 546.25 217.04 552.76 221.93 547.37 227.86 L 508.00 271.18 L 495.33 283.60 C 487.66 291.11 477.88 296.03 467.05 297.16 L 421.19 301.92 Z"/><g class="pt-cur" transform="translate(404,300)"><path d="M0 0 L0 26 L7 20 L12 31 L17 29 L12 18 L21 18 Z" fill="#fff" stroke="#000" stroke-width="2"/></g></svg>
+    <div class="pt-bar"><i id="ptBar"></i></div>
   </div>
-  <div class="splash-load"><span>LOADING</span><i></i></div>
+  <button type="button" class="pt-skip" id="ptSkip">SKIP</button>
 </div>
 
 
@@ -1498,9 +1524,20 @@
 
     <div class="proj-grid">
     <div class="project-row reveal">
-      <div class="project-figure elh-fig zoomable"><img src="images/cover-osoul.jpg" alt="Osoul Vision real estate branding"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="project-figure elh-fig zoomable"><img src="images/cover-heal.jpg" alt="Here to Heal branding"><div class="zoom-hint"><span>⤢</span></div></div>
       <div class="project-copy">
         <div class="num">01</div>
+        <h3>Here to Heal</h3>
+<p>Positioned at the meeting point of heritage and modern care, and expressed through a distinctly Egyptian visual language: a medical tourism identity that balances trust with a contemporary healthcare experience.</p>
+<div class="tags"><span>Brand Identity</span><span>Egyptian Visual Language</span><span>Medical Tourism</span><span>Art Direction</span></div>
+        <button class="deck-open magnetic btn-ghost elh-open" data-deck="heal">View Full Case Study</button>
+</div>
+    </div>
+
+    <div class="project-row flip reveal">
+      <div class="project-figure elh-fig zoomable"><img src="images/cover-osoul.jpg" alt="Osoul Vision real estate branding"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="project-copy">
+        <div class="num">02</div>
         <h3>Osoul Vision &mdash; Real Estate</h3>
         <p>Built around one question: how does a real estate broker earn trust before showing a single property? Property ads usually lead with numbers, down payments, instalments and discounts, but the decision rests on trust, and trust starts with identity. The strategy was authenticity as the guarantee: a free-hand Arabic wordmark and a purebred Arabian horse in launch pose, in deep blue, with a voice that is clear, direct and quietly premium.</p>
         <div class="tags"><span>Brand Strategy</span><span>Positioning</span><span>Logo &amp; Identity</span><span>Arabic Lettering</span><span>Campaigns</span></div>
@@ -1508,27 +1545,18 @@
       </div>
     </div>
 
-    <div class="project-row flip reveal">
+    <div class="more-work-bar"><button type="button" class="more-work-btn" id="moreWorkBtn" aria-expanded="false"><span>More branding work</span><em>+ Redmed Tour &middot; ELHhanfy</em></button></div>
+    <div class="more-work" id="moreWork" hidden>
+    <div class="project-row reveal">
       <div class="project-figure elh-fig zoomable"><img src="images/cover-redmed.jpg" alt="Redmed Tour branding"><div class="zoom-hint"><span>⤢</span></div></div>
       <div class="project-copy">
-        <div class="num">02</div>
+        <div class="num">03</div>
         <h3>Redmed Tour</h3>
         <p>Positioned as the brand of journeys that stay with you, then built into a travel and tourism identity on a warm burgundy and gold palette: logo system, editorial posters, service cards, mobile app UI, boarding pass concept, stationery and merchandise.</p>
         <div class="tags"><span>Travel Branding</span><span>Mobile App UI</span><span>Merchandise</span></div>
         <button class="deck-open magnetic btn-ghost elh-open" data-deck="redmed">View Full Case Study</button>
         <a class="behance-link magnetic" href="https://www.behance.net/seifahmed98" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 5h9M2 12h7.5a3 3 0 0 1 0 6H2V5h6a3 3 0 0 1 0 6"/><path d="M14 15c1 2 5 2 6 0M14 12c0-2 1.5-3.5 3.5-3.5S21 10 21 12h-7Z"/></svg><span>View on Behance</span></a>
       </div>
-    </div>
-
-    <div class="project-row reveal">
-      <div class="project-figure elh-fig zoomable"><img src="images/cover-heal.jpg" alt="Here to Heal branding"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="project-copy">
-        <div class="num">03</div>
-        <h3>Here to Heal</h3>
-<p>Positioned at the meeting point of heritage and modern care, and expressed through a distinctly Egyptian visual language: a medical tourism identity that balances trust with a contemporary healthcare experience.</p>
-<div class="tags"><span>Brand Identity</span><span>Egyptian Visual Language</span><span>Medical Tourism</span><span>Art Direction</span></div>
-        <button class="deck-open magnetic btn-ghost elh-open" data-deck="heal">View Full Case Study</button>
-</div>
     </div>
 
     <div class="project-row flip reveal">
@@ -1543,7 +1571,7 @@
       </div>
     </div>
     </div>
-
+    </div>
   </div>
 </section>
 
@@ -1894,22 +1922,41 @@
 </footer>
 
 <script>
-  // ---------- Intro splash: creative system reveal ----------
+  // ---------- Portal intro: star drawn, camera zooms through its centre ----------
   (function(){
     const splash=document.getElementById('splash');
     const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!splash)return;
-    if(reduceMotion){splash.classList.add('skip');document.body.classList.remove('no-scroll');return;}
-    let minDone=false, loaded=document.readyState==='complete', closed=false;
+    let seen=false; try{ seen=sessionStorage.getItem('seifsidePortal')==='1'; }catch(e){}
+    function done(){ splash.style.display='none'; document.body.classList.remove('no-scroll'); }
+    if(reduceMotion||seen){ splash.classList.add('skip'); document.body.classList.remove('no-scroll'); return; }
+    try{ sessionStorage.setItem('seifsidePortal','1'); }catch(e){}
+    const bar=document.getElementById('ptBar');
+    let minDone=false, loaded=document.readyState==='complete', closed=false, t0=Date.now();
+    function tick(){ if(closed)return; const p=loaded?100:Math.min(85,(Date.now()-t0)/40); bar.style.width=p+'%'; if(!closed)requestAnimationFrame(function(){setTimeout(tick,120);}); }
+    tick();
     function closeSplash(){
       if(closed||!(minDone&&loaded))return; closed=true;
-      document.body.classList.remove('no-scroll');
-      splash.classList.add('fade-out');
-      setTimeout(()=>{splash.style.display='none';},600);
+      bar.style.width='100%';
+      setTimeout(function(){ splash.classList.add('zoom'); document.body.classList.remove('no-scroll'); },200);
+      setTimeout(done,1250);
     }
-    setTimeout(()=>{minDone=true;closeSplash();},2700);
-    window.addEventListener('load',()=>{loaded=true;closeSplash();});
-    setTimeout(()=>{loaded=true;closeSplash();},7000);
+    setTimeout(function(){minDone=true;closeSplash();},1500);
+    window.addEventListener('load',function(){loaded=true;closeSplash();});
+    setTimeout(function(){loaded=true;closeSplash();},4000);
+    document.getElementById('ptSkip').addEventListener('click',function(){ closed=true; splash.style.transition='opacity .3s'; splash.style.opacity='0'; document.body.classList.remove('no-scroll'); setTimeout(done,320); });
+  })();
+
+  // ---------- Branding: More work toggle ----------
+  (function(){
+    const btn=document.getElementById('moreWorkBtn'), box=document.getElementById('moreWork');
+    if(!btn||!box)return;
+    btn.addEventListener('click',function(){
+      const open=box.hasAttribute('hidden');
+      if(open){ box.removeAttribute('hidden'); } else { box.setAttribute('hidden',''); }
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.querySelector('em').style.display=open?'none':'';
+    });
   })();
 
   // ---------- Full presentation deck viewer ----------
