@@ -230,6 +230,85 @@
   }
   @keyframes cueSweep{ 0%{left:-100%;} 50%{left:100%;} 100%{left:100%;} }
 
+
+  .splash-load{ position:absolute; left:50%; bottom:11vh; transform:translateX(-50%); z-index:6; display:flex; flex-direction:column; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-size:10px; letter-spacing:.32em; color:var(--muted); opacity:0; animation:splashFadeIn .5s ease .25s forwards; }
+  .splash-load i{ display:block; width:120px; height:2px; background:rgba(255,255,255,.12); position:relative; overflow:hidden; }
+  .splash-load i::after{ content:""; position:absolute; top:0; bottom:0; left:-45%; width:45%; background:var(--gold); box-shadow:0 0 12px rgba(240,168,50,.7); animation:splashLoadBar 1.2s ease-in-out infinite; }
+  @keyframes splashLoadBar{ 0%{left:-45%;} 100%{left:100%;} }
+
+  /* ---------- v26: folder that explodes into the gallery (Social + Photography) ---------- */
+  .fx-stage{ position:relative; min-height:430px; display:flex; align-items:center; justify-content:center; padding:10px 0 20px; }
+  .fx-hidden{ display:none !important; }
+  .fx-folder{ position:relative; width:340px; height:250px; background:none; border:0; padding:0; cursor:pointer; perspective:900px; color:var(--ink); font-family:'Space Grotesk',sans-serif; -webkit-tap-highlight-color:transparent; animation:fxFloat 4.2s ease-in-out infinite; }
+  .fx-folder:focus-visible{ outline:2px solid var(--gold); outline-offset:10px; }
+  .fx-folder > span{ position:absolute; display:block; }
+  .fx-glow{ left:-30%; right:-30%; top:-30%; bottom:-30%; background:radial-gradient(circle, rgba(240,168,50,.20), transparent 62%); filter:blur(8px); animation:fxPulse 3s ease-in-out infinite; pointer-events:none; }
+  .fx-back{ left:0; right:0; bottom:0; height:84%; border-radius:6px 20px 14px 14px; background:linear-gradient(160deg,#b97d1c,#8a5a12); box-shadow:0 30px 60px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,220,150,.25); }
+  .fx-tab{ position:absolute; left:0; top:-22px; width:42%; height:26px; border-radius:12px 18px 0 0; background:linear-gradient(160deg,#c78a22,#9a6614); }
+  .fx-sheet{ left:7%; right:7%; bottom:16%; height:70%; border-radius:6px; background:linear-gradient(180deg,#f4eee2,#d9d1bf); box-shadow:0 2px 10px rgba(0,0,0,.35); transition:transform .55s cubic-bezier(.2,.9,.25,1.1); }
+  .fx-sheet.s1{ transform:translateY(0) rotate(-3deg); }
+  .fx-sheet.s2{ transform:translateY(-6px) rotate(2.5deg); background:linear-gradient(180deg,#fff,#e9e2d0); }
+  .fx-sheet.s3{ transform:translateY(-12px) rotate(-1deg); background:linear-gradient(180deg,#fff,#f0eadb); }
+  .fx-front{ left:0; right:0; bottom:0; height:70%; border-radius:8px 8px 14px 14px; background:linear-gradient(170deg,#f0a832,#c97f12); box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 -6px 24px rgba(0,0,0,.25); transform-origin:50% 100%; transition:transform .6s cubic-bezier(.2,.9,.25,1.05); display:flex !important; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; color:#1a1004; }
+  .fx-title{ display:block; font-weight:700; font-size:17px; letter-spacing:.06em; text-transform:uppercase; padding:0 14px; }
+  .fx-count{ display:block; font-size:11px; letter-spacing:.3em; text-transform:uppercase; opacity:.7; }
+  .fx-hint{ left:50%; bottom:-44px; transform:translateX(-50%); white-space:nowrap; font-size:11px; letter-spacing:.32em; text-transform:uppercase; color:var(--gold-soft); animation:fxHint 1.8s ease-in-out infinite; }
+  .fx-folder:hover .fx-front{ transform:rotateX(-14deg); }
+  .fx-folder:hover .fx-sheet.s3{ transform:translateY(-34px) rotate(-1deg); }
+  .fx-folder:hover .fx-sheet.s2{ transform:translateY(-22px) rotate(2.5deg); }
+  .fx-folder.fx-open{ animation:none; pointer-events:none; }
+  .fx-folder.fx-open .fx-front{ transform:rotateX(-62deg); }
+  .fx-folder.fx-open .fx-sheet.s3{ transform:translateY(-70px) rotate(-4deg); }
+  .fx-folder.fx-open .fx-sheet.s2{ transform:translateY(-52px) rotate(5deg); }
+  .fx-folder.fx-open .fx-sheet.s1{ transform:translateY(-36px) rotate(-8deg); }
+  .fx-folder.fx-open .fx-hint{ opacity:0; }
+  .fx-folder.fx-gone{ transition:opacity .45s ease, transform .45s ease; opacity:0; transform:scale(.6); }
+  .fx-fixed{ position:fixed !important; z-index:90; margin:0; animation:none !important; }
+  .fx-spark{ position:fixed; z-index:91; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:var(--gold); box-shadow:0 0 14px rgba(240,168,50,.9); pointer-events:none; }
+  .fx-ring{ position:fixed; z-index:89; width:40px; height:40px; margin:-20px 0 0 -20px; border-radius:50%; border:2px solid rgba(240,168,50,.8); pointer-events:none; }
+  @keyframes fxFloat{ 0%,100%{ transform:translateY(0) rotate(-1deg);} 50%{ transform:translateY(-10px) rotate(1deg);} }
+  @keyframes fxPulse{ 0%,100%{ opacity:.6;} 50%{ opacity:1;} }
+  @keyframes fxHint{ 0%,100%{ opacity:.45;} 50%{ opacity:1;} }
+  @media(max-width:700px){ .fx-stage{ min-height:350px; } .fx-folder{ width:270px; height:200px; } .fx-title{ font-size:14px; } }
+  @media (prefers-reduced-motion: reduce){ .fx-folder,.fx-glow,.fx-hint{ animation:none; } }
+
+  /* ---------- v26: Experience restyled as cards (matches Brand Strategy cards) ---------- */
+  #experience .xp-list{ max-width:none; margin:0; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; counter-reset:xp; }
+  #experience .xp-list:has(.xp-item:nth-child(8)){ grid-template-columns:repeat(4,1fr); }
+  #experience .xp-item{ counter-increment:xp; position:relative; padding:24px 20px 22px; border:1px solid var(--line); border-left:1px solid var(--line); background:var(--panel); overflow:hidden; display:flex; flex-direction:column; transition:transform .55s cubic-bezier(.16,1,.3,1), border-color .55s ease, box-shadow .55s ease; }
+  #experience .xp-item::before{ content:''; position:absolute; left:0; top:0; width:0; height:2px; border-radius:0; box-shadow:none; background:linear-gradient(90deg, var(--gold), rgba(240,168,50,0)); transition:width .7s cubic-bezier(.16,1,.3,1); }
+  #experience .xp-item::after{ content:counter(xp, decimal-leading-zero); position:absolute; right:16px; top:14px; font-family:'Space Grotesk',sans-serif; font-size:11px; letter-spacing:.24em; color:var(--gold-soft); opacity:.7; }
+  #experience .xp-item:hover{ transform:translateY(-6px); border-color:rgba(240,168,50,.45); box-shadow:0 20px 44px rgba(0,0,0,.45); }
+  #experience .xp-item:hover::before{ width:100%; }
+  #experience .xp-item.xp-now{ border-color:rgba(240,168,50,.4); }
+  #experience .xp-item.xp-now::before{ width:100%; }
+  #experience .xp-item .xp-years{ font-size:11px; letter-spacing:.2em; text-transform:uppercase; margin:0 0 14px; }
+  #experience .xp-item h3{ font-size:19px; margin:0 0 6px; letter-spacing:-0.01em; }
+  #experience .xp-item .xp-place{ color:var(--gold-soft); font-size:13px; letter-spacing:.12em; text-transform:uppercase; margin:0 0 12px; }
+  #experience .xp-item p{ font-size:14px; line-height:1.62; margin:0; }
+  @media (max-width:1024px){ #experience .xp-list, #experience .xp-list:has(.xp-item:nth-child(8)){ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:640px){ #experience .xp-list, #experience .xp-list:has(.xp-item:nth-child(8)){ grid-template-columns:1fr; gap:12px; } #experience .xp-item{ padding:20px 18px; } }
+  @media (prefers-reduced-motion: reduce){ #experience .xp-item, #experience .xp-item::before{ transition:none; } #experience .xp-item:hover{ transform:none; } }
+
+  .v9track .xp-item{ background:var(--bg) !important; border:0 !important; padding:40px 34px !important; transform:none !important; box-shadow:none !important; }
+  .v9track .xp-item::before{ display:none; }
+  #experience .v9track .xp-item::after{ position:static; order:-1; opacity:1; margin:0 0 16px; font-size:12px; letter-spacing:.16em; color:var(--gold); }
+  #experience .v9track .xp-item .xp-years{ order:0; margin:0 0 14px; }
+  .v9track .xp-item h3{ font-size:22px; }
+  .v9track .xp-item p{ font-size:16px; }
+  .v9track .xp-item.xp-now{ outline-color:rgba(240,168,50,.55); }
+  /* ---------- v26: scroll cue + first-screen fallback ---------- */
+  .hero{ background:radial-gradient(ellipse at 70% 30%, rgba(240,168,50,.10), transparent 55%), radial-gradient(ellipse at 20% 80%, rgba(60,90,170,.12), transparent 50%), #050711; }
+  .scroll-nudge{ position:fixed; left:50%; bottom:26px; transform:translateX(-50%); z-index:60; display:flex; flex-direction:column; align-items:center; gap:10px; pointer-events:none; opacity:0; transition:opacity .5s ease; font-family:'Space Grotesk',sans-serif; font-size:11px; letter-spacing:.32em; color:var(--ink); text-shadow:0 2px 12px rgba(0,0,0,.8); }
+  .scroll-nudge.show{ opacity:1; }
+  .scroll-nudge .mouse{ width:24px; height:38px; border:1.5px solid rgba(255,255,255,.75); border-radius:14px; position:relative; box-shadow:0 0 18px rgba(240,168,50,.25); }
+  .scroll-nudge .mouse::after{ content:""; position:absolute; left:50%; top:7px; width:3px; height:8px; margin-left:-1.5px; border-radius:2px; background:var(--gold); animation:nudgeWheel 1.7s ease-in-out infinite; }
+  .scroll-nudge .chev{ width:10px; height:10px; border-right:1.5px solid var(--gold); border-bottom:1.5px solid var(--gold); transform:rotate(45deg); animation:nudgeChev 1.7s ease-in-out infinite; margin-top:-2px; }
+  @keyframes nudgeWheel{ 0%{ opacity:0; transform:translateY(0);} 30%{ opacity:1;} 100%{ opacity:0; transform:translateY(14px);} }
+  @keyframes nudgeChev{ 0%,100%{ transform:translateY(0) rotate(45deg); opacity:.4;} 50%{ transform:translateY(6px) rotate(45deg); opacity:1;} }
+  @media(max-width:700px){ .scroll-nudge{ bottom:14px; font-size:10px; } }
+  @media (prefers-reduced-motion: reduce){ .scroll-nudge .mouse::after,.scroll-nudge .chev{ animation:none; } }
+
   /* ---------- Intro reel: opposite-direction marquee ---------- */
   .intro-reel{ padding:100px 0 110px; overflow:hidden; }
   .intro-reel .eyebrow-title{ margin-bottom:54px; }
@@ -435,16 +514,17 @@
     position:relative; padding:180px 0; text-align:center; overflow:hidden;
   }
   .statement img{
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:70% 40%;
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%;
   }
   .statement::after{
     content:""; position:absolute; inset:0;
-    background:linear-gradient(0deg, rgba(4,6,13,0.94), rgba(4,6,13,0.72));
+    background:linear-gradient(90deg, rgba(4,6,13,0.05) 0%, rgba(4,6,13,0.25) 40%, rgba(4,6,13,0.72) 62%, rgba(4,6,13,0.88) 100%);
   }
   .statement blockquote{
-    position:relative; z-index:2; max-width:820px; margin:0 auto; padding:0 30px;
+    position:relative; z-index:2; max-width:none; width:min(520px,42%); margin:0 6% 0 auto; padding:0; text-align:left;
     font-size:clamp(22px,2.6vw,30px); font-style:italic; color:#f2f5fb; line-height:1.55;
   }
+  @media(max-width:860px){ .statement{padding:0 0 70px; background:#04060d} .statement img{position:relative; inset:auto; display:block; height:400px; object-position:12% 0} .statement::after{inset:auto 0 0 0; height:calc(100% - 0px); background:linear-gradient(180deg,rgba(4,6,13,0) 0,rgba(4,6,13,0) 250px,#04060d 400px)} .statement blockquote{width:auto; margin:30px 26px 0} }
   .statement blockquote b{ color:var(--gold-soft); font-weight:600; font-style:normal; }
   .statement cite{
     display:block; margin-top:30px; font-family:'Space Grotesk', sans-serif; font-style:normal;
@@ -594,6 +674,8 @@
   .deck-viewer.open{ opacity:1; pointer-events:auto; }
   .deck-viewer-scroll{ max-width:900px; margin:80px auto; display:flex; flex-direction:column; gap:2px; padding:0 20px; }
   .deck-viewer-scroll img{ width:100%; display:block; }
+  .deck-viewer-scroll.stitched{ gap:0; }
+  .deck-viewer-scroll.stitched img{ margin-bottom:-1px; }
   .deck-viewer-close{
     position:fixed; top:26px; right:30px; width:46px; height:46px; border-radius:50%;
     border:1px solid var(--line); background:rgba(10,14,26,0.7); color:#fff; font-size:20px;
@@ -975,17 +1057,17 @@
   }
 
   /* ---------- v9: pinned horizontal services chapter ---------- */
-  #services.v9hz{ padding-top:0; padding-bottom:0; }
-  #services.v9hz .container{ max-width:none; padding:0; margin:0; }
+  #services.v9hz, #experience.v9hz{ padding-top:0; padding-bottom:0; }
+  #services.v9hz .container, #experience.v9hz .container{ max-width:none; padding:0; margin:0; }
   .v9run{ position:relative; }
   .v9stick{ position:sticky; top:0; height:100vh; overflow:hidden; display:flex; flex-direction:column; justify-content:center; }
   .v9head{ position:absolute !important; top:clamp(84px,12vh,120px); left:clamp(24px,6vw,90px); z-index:3; margin:0; }
   .v9track{ display:flex; gap:2px; width:max-content;
     will-change:transform; position:relative; z-index:2; }
-  .v9track .service-card{ outline:1px solid var(--line); }
-  .v9track .service-card:first-child{ margin-left:clamp(24px,6vw,90px); }
-  .v9track .service-card:last-child{ margin-right:clamp(24px,6vw,90px); }
-  .v9track .service-card{ flex:0 0 auto; width:min(430px, 78vw); min-height:min(52vh, 340px); display:flex; flex-direction:column; justify-content:center; }
+  .v9track .service-card, .v9track .xp-item{ outline:1px solid var(--line); }
+  .v9track .service-card:first-child, .v9track .xp-item:first-child{ margin-left:clamp(24px,6vw,90px); }
+  .v9track .service-card:last-child, .v9track .xp-item:last-child{ margin-right:clamp(24px,6vw,90px); }
+  .v9track .service-card, .v9track .xp-item{ flex:0 0 auto; width:min(430px, 78vw); min-height:min(52vh, 340px); display:flex; flex-direction:column; justify-content:center; }
   .v9arc{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
   .v9counter{ position:absolute; bottom:clamp(20px,5vh,44px); left:clamp(24px,6vw,90px); right:clamp(24px,6vw,90px); z-index:3;
     display:flex; align-items:center; gap:18px; font-family:'Space Grotesk',sans-serif; font-size:12px; letter-spacing:0.22em; color:var(--muted); }
@@ -1054,6 +1136,7 @@
 <meta property="og:title" content="SEIFSIDE — Brand & Creative Designer">
 <meta property="og:description" content="Brand identities, campaigns and visual systems built with strategy before styling.">
 <meta property="og:type" content="website">
+<link rel="preload" as="image" href="images/hero-portfolio.jpg">
 </head>
 <body class="no-scroll">
 
@@ -1073,8 +1156,11 @@
     <span class="splash-role">BRAND &amp; CREATIVE DESIGNER</span>
     <span class="splash-kicker">IDENTITY · CAMPAIGNS · VISUAL SYSTEMS</span>
   </div>
+  <div class="splash-load"><span>LOADING</span><i></i></div>
 </div>
 
+
+<div class="scroll-nudge" id="scrollNudge" aria-hidden="true"><span>SCROLL</span><span class="mouse"></span><span class="chev"></span></div>
 
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
@@ -1386,12 +1472,14 @@
       <h2>Where I've Worked.</h2>
     </div>
     <div class="xp-list">
+      <div class="xp-item xp-now reveal"><span class="xp-years">Sep 2026 – Present</span><h3>Art &amp; Creative Director</h3><span class="xp-place">Cody</span><p>Current role, held alongside Tee8.</p></div>
+      <div class="xp-item xp-now reveal"><span class="xp-years">Sep 2026 – Present</span><h3>Senior Graphic Designer</h3><span class="xp-place">Tee8</span><p>Current role, held alongside Cody.</p></div>
       <div class="xp-item reveal"><span class="xp-years">Jan 2026 – Jul 2026</span><h3>Graphic Designer <span style="color:var(--muted); font-size:0.7em;">(Part-time)</span></h3><span class="xp-place">B Media</span><p>Brand and social media design for agency clients, from campaign visuals to identity pieces.</p></div>
       <div class="xp-item reveal"><span class="xp-years">Jan 2026 – Mar 2026</span><h3>Graphic Designer <span style="color:var(--muted); font-size:0.7em;">(Full-time)</span></h3><span class="xp-place">Tarek Nour Communications</span><p>Advertising and campaign design across print and social.</p></div>
       <div class="xp-item reveal"><span class="xp-years">Sep 2025 – Feb 2026</span><h3>Design Team Lead</h3><span class="xp-place">OCD Company</span><p>Led the design team and owned the brand's visual output end to end.</p></div>
       <div class="xp-item reveal"><span class="xp-years">Sep 2024 – Aug 2025</span><h3>Graphic Designer</h3><span class="xp-place">Via Advertising Agency</span><p>Identity, layout and advertising design for agency clients.</p></div>
       <div class="xp-item reveal"><span class="xp-years">Sep 2023 – Sep 2024</span><h3>Graphic Designer</h3><span class="xp-place">Dr Print</span><p>Print design and production-ready artwork.</p></div>
-      <div class="xp-item reveal"><span class="xp-years">Jan 2023 – Present</span><h3>Freelance Graphic Designer</h3><span class="xp-place">Self-employed</span><p>Independent brand, social media and presentation design for direct clients.</p></div>
+      <div class="xp-item xp-now reveal"><span class="xp-years">Jan 2023 – Present</span><h3>Freelance Graphic Designer</h3><span class="xp-place">Self-employed</span><p>Independent brand, social media and presentation design for direct clients.</p></div>
     </div>
   </div>
 </section>
@@ -1433,6 +1521,7 @@
         <h3>Redmed Tour</h3>
         <p>Positioned as the brand of journeys that stay with you, then built into a travel and tourism identity on a warm burgundy and gold palette: logo system, editorial posters, service cards, mobile app UI, boarding pass concept, stationery and merchandise.</p>
         <div class="tags"><span>Travel Branding</span><span>Mobile App UI</span><span>Merchandise</span></div>
+        <button class="deck-open magnetic btn-ghost elh-open" data-deck="redmed">View Full Case Study</button>
         <a class="behance-link magnetic" href="https://www.behance.net/seifahmed98" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 5h9M2 12h7.5a3 3 0 0 1 0 6H2V5h6a3 3 0 0 1 0 6"/><path d="M14 15c1 2 5 2 6 0M14 12c0-2 1.5-3.5 3.5-3.5S21 10 21 12h-7Z"/></svg><span>View on Behance</span></a>
       </div>
     </div>
@@ -1444,6 +1533,7 @@
         <h3>Here to Heal</h3>
 <p>Positioned at the meeting point of heritage and modern care, and expressed through a distinctly Egyptian visual language: a medical tourism identity that balances trust with a contemporary healthcare experience.</p>
 <div class="tags"><span>Brand Identity</span><span>Egyptian Visual Language</span><span>Medical Tourism</span><span>Art Direction</span></div>
+        <button class="deck-open magnetic btn-ghost elh-open" data-deck="heal">View Full Case Study</button>
 </div>
     </div>
 
@@ -1591,7 +1681,7 @@
 </section>
 
 <section class="statement">
-  <img src="images/p20.jpg" alt="Design philosophy statement">
+  <img src="images/p20-statue.jpg" alt="Design philosophy statement">
   <blockquote class="reveal">
     The common issue across all previous accounts was the lack of a clear and consistent brand identity.
     <b>Our approach was to build a distinctive identity from the ground up</b>, supported by a strong visual direction,
@@ -1816,16 +1906,22 @@
     const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!splash)return;
     if(reduceMotion){splash.classList.add('skip');document.body.classList.remove('no-scroll');return;}
-    setTimeout(()=>{
+    let minDone=false, loaded=document.readyState==='complete', closed=false;
+    function closeSplash(){
+      if(closed||!(minDone&&loaded))return; closed=true;
       document.body.classList.remove('no-scroll');
       splash.classList.add('fade-out');
       setTimeout(()=>{splash.style.display='none';},600);
-    },2700);
+    }
+    setTimeout(()=>{minDone=true;closeSplash();},2700);
+    window.addEventListener('load',()=>{loaded=true;closeSplash();});
+    setTimeout(()=>{loaded=true;closeSplash();},7000);
   })();
 
   // ---------- Full presentation deck viewer ----------
   (function(){
     const decks = {
+      redmed: ['images/redmed/redmed-01.jpg', 'images/redmed/redmed-02.jpg', 'images/redmed/redmed-03.jpg', 'images/redmed/redmed-04.jpg', 'images/redmed/redmed-05.jpg', 'images/redmed/redmed-06.jpg', 'images/redmed/redmed-07.jpg', 'images/redmed/redmed-08.jpg', 'images/redmed/redmed-09.jpg', 'images/redmed/redmed-10.jpg', 'images/redmed/redmed-11.jpg', 'images/redmed/redmed-12.jpg'],
       heal: ['images/heal_presentation_1.jpg', 'images/heal_presentation_2.jpg'],
       osoul: ['images/osoul/osoul-01.jpg', 'images/osoul/osoul-02.jpg', 'images/osoul/osoul-03.jpg', 'images/osoul/osoul-04.jpg', 'images/osoul/osoul-05.jpg', 'images/osoul/osoul-06.jpg', 'images/osoul/osoul-07.jpg', 'images/osoul/osoul-08.jpg', 'images/osoul/osoul-09.jpg', 'images/osoul/osoul-10.jpg', 'images/osoul/osoul-11.jpg', 'images/osoul/osoul-12.jpg', 'images/osoul/osoul-13.jpg', 'images/osoul/osoul-14.jpg', 'images/osoul/osoul-15.jpg', 'images/osoul/osoul-16.jpg', 'images/osoul/osoul-17.jpg', 'images/osoul/osoul-18.jpg', 'images/osoul/osoul-19.jpg', 'images/osoul/osoul-20.jpg', 'images/osoul/osoul-21.jpg'],
       elh: ['images/elh/elh-1.jpg', 'images/elh/elh-2.jpg', 'images/elh/elh-3.jpg', 'images/elh/elh-4.jpg', 'images/elh/elh-5.jpg', 'images/elh/elh-6.jpg', 'images/elh/elh-7.jpg', 'images/elh/elh-8.jpg']
@@ -1837,6 +1933,7 @@
 
     function openDeck(key){
       scroll.innerHTML = '';
+      scroll.classList.toggle('stitched', key === 'elh' || key === 'heal');
       (decks[key] || []).forEach(src => {
         const img = document.createElement('img');
         img.src = src;
@@ -2292,10 +2389,11 @@
   (function(){
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const small = window.matchMedia('(max-width: 860px)').matches || window.matchMedia('(hover: none)').matches;
-    const sec = document.getElementById('services');
+    function hz(secId, gridSel){
+    const sec = document.getElementById(secId);
     if(!sec || reduced || small) return;
     const container = sec.querySelector('.container');
-    const grid = sec.querySelector('.services-grid');
+    const grid = sec.querySelector(gridSel);
     const head = sec.querySelector('.eyebrow-title');
     if(!container || !grid || !head) return;
 
@@ -2313,7 +2411,7 @@
 
     const counter = document.createElement('div');
     counter.className = 'v9counter';
-    counter.innerHTML = '<span class="v9num">01</span><span class="v9cline"><i></i></span><span>/ 06</span>';
+    counter.innerHTML = '<span class="v9num">01</span><span class="v9cline"><i></i></span><span>/ '+String(track.children.length).padStart(2,'0')+'</span>';
 
     stick.appendChild(head);
     stick.appendChild(track);
@@ -2347,8 +2445,96 @@
     }
     addEventListener('scroll', () => { if(!tick){ tick = true; requestAnimationFrame(upd); } }, {passive:true});
     upd();
+    }
+    hz('services','.services-grid');
+    hz('experience','.xp-list');
   })();
 
+
+  // ---------- v26: scroll cue (shows after intro, hides on first scroll) ----------
+  (function(){
+    const n=document.getElementById('scrollNudge'); if(!n)return;
+    let ready=false;
+    function upd(){ n.classList.toggle('show', ready && window.scrollY<40); }
+    setTimeout(()=>{ ready=true; upd(); }, 2900);
+    window.addEventListener('scroll', upd, {passive:true});
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ ready=true; upd(); }
+  })();
+
+  // ---------- v26: folder explode for Social + Photography ----------
+  (function(){
+    const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function setup(opts){
+      const host=opts.host; if(!host)return;
+      const content=opts.content(host); if(!content)return;
+      const items=()=>[...content.querySelectorAll('.zoomable')];
+      const n=items().length;
+      const stage=document.createElement('div'); stage.className='fx-stage';
+      const btn=document.createElement('button'); btn.type='button'; btn.className='fx-folder';
+      btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Open '+opts.title);
+      btn.innerHTML='<span class="fx-glow"></span><span class="fx-back"><span class="fx-tab"></span></span><span class="fx-sheet s1"></span><span class="fx-sheet s2"></span><span class="fx-sheet s3"></span><span class="fx-front"><span class="fx-title">'+opts.title+'</span><span class="fx-count">'+n+' '+opts.unit+'</span></span><span class="fx-hint">Tap to open</span>';
+      stage.appendChild(btn);
+      content.parentNode.insertBefore(stage,content);
+      content.classList.add('fx-hidden');
+      // preload images when folder is near the viewport
+      const preload=()=>{ content.querySelectorAll('img').forEach(i=>{ i.loading='eager'; const p=new Image(); p.src=i.currentSrc||i.src; }); };
+      if('IntersectionObserver' in window){
+        const io=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ preload(); io.disconnect(); } },{rootMargin:'900px 0px'});
+        io.observe(stage);
+      } else preload();
+      let opened=false;
+      function reveal(){
+        content.querySelectorAll('.reveal').forEach(e=>e.classList.add('in-view'));
+        content.classList.remove('fx-hidden');
+      }
+      btn.addEventListener('click',()=>{
+        if(opened)return; opened=true;
+        btn.setAttribute('aria-expanded','true');
+        if(reduce){ reveal(); stage.remove(); return; }
+        const r=btn.getBoundingClientRect();
+        const cx=r.left+r.width/2, cy=r.top+r.height*0.45;
+        // lift the folder out of flow so the gallery can take its place
+        btn.classList.add('fx-fixed');
+        btn.style.left=r.left+'px'; btn.style.top=r.top+'px'; btn.style.width=r.width+'px'; btn.style.height=r.height+'px';
+        document.body.appendChild(btn);
+        btn.classList.add('fx-open');
+        stage.style.display='none';
+        // gallery takes the folder's place at once; items stay hidden until the burst
+        reveal();
+        {
+          const list=items();
+          list.forEach((el,i)=>{
+            const b=el.getBoundingClientRect();
+            const dx=cx-(b.left+b.width/2), dy=cy-(b.top+b.height/2);
+            const rot=(Math.random()*50-25).toFixed(1);
+            const d=520+Math.min(i,26)*34;
+            el.animate([
+              {transform:'translate('+dx+'px,'+dy+'px) scale(.12) rotate('+rot+'deg)', opacity:0, offset:0},
+              {opacity:1, offset:.25},
+              {transform:'translate(0,0) scale(1) rotate(0deg)', opacity:1, offset:1}
+            ],{duration:950,delay:d,easing:'cubic-bezier(.2,.9,.25,1.12)',fill:'backwards'});
+          });
+          // sparks + ring
+          const ring=document.createElement('div'); ring.className='fx-ring'; ring.style.left=cx+'px'; ring.style.top=cy+'px'; document.body.appendChild(ring);
+          ring.animate([{transform:'scale(1)',opacity:.9},{transform:'scale(14)',opacity:0}],{duration:900,delay:520,fill:'backwards',easing:'ease-out'}).onfinish=()=>ring.remove();
+          for(let k=0;k<18;k++){
+            const sp=document.createElement('div'); sp.className='fx-spark'; sp.style.left=cx+'px'; sp.style.top=cy+'px'; document.body.appendChild(sp);
+            const a=Math.PI*2*k/18+Math.random()*.3, dist=120+Math.random()*180;
+            sp.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+Math.cos(a)*dist+'px,'+Math.sin(a)*dist+'px) scale(.2)',opacity:0}],{duration:800+Math.random()*400,delay:520,fill:'backwards',easing:'cubic-bezier(.1,.8,.3,1)'}).onfinish=()=>sp.remove();
+          }
+          setTimeout(()=>btn.classList.add('fx-gone'),520);
+          setTimeout(()=>btn.remove(),1100);
+        }
+      });
+    }
+    setup({host:document.getElementById('social-designs'), title:'Social Media Designs', unit:'posters', content:h=>h.querySelector('.sd-grid')});
+    setup({host:document.getElementById('photography'), title:'Photography', unit:'photos', content:h=>{
+      const kids=[...h.querySelector('.container').children].filter(c=>!c.classList.contains('eyebrow-title'));
+      if(!kids.length)return null;
+      const w=document.createElement('div'); w.className='fx-photo-wrap';
+      kids[0].parentNode.insertBefore(w,kids[0]); kids.forEach(k=>w.appendChild(k)); return w;
+    }});
+  })();
 </script>
 </body>
 </html>
