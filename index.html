@@ -641,6 +641,41 @@
   .cf-note{ font-size:13px; color:var(--muted-2); margin-top:14px; }
   @media (max-width:600px){ .cf-row{ grid-template-columns:1fr; } }
 
+
+  /* ---------- v13: contact form stage ---------- */
+  .cf-stage{ position:relative; max-width:680px; margin:0 auto 50px; padding:1.5px; border-radius:16px; overflow:hidden; }
+  .cf-stage::before{ content:""; position:absolute; top:50%; left:50%; width:300%; padding-top:300%; transform:translate(-50%,-50%) rotate(0deg);
+    background:conic-gradient(from 0deg, transparent 0deg 240deg, rgba(240,168,50,0.85) 300deg, #e8b35b 330deg, transparent 360deg);
+    animation:cfspin 7s linear infinite; }
+  @keyframes cfspin{ to{ transform:translate(-50%,-50%) rotate(360deg); } }
+  .cf-stage .contact-form{ position:relative; margin:0; max-width:none; background:#0a0e1a; border-radius:14.5px; padding:38px 34px 30px; }
+  .cf-head{ text-align:center; margin-bottom:30px; }
+  .cf-head .kicker{ font-family:'Space Grotesk',sans-serif; font-size:11px; letter-spacing:0.3em; color:var(--gold); display:block; margin-bottom:12px; }
+  .cf-head p{ color:var(--muted); font-size:18px; margin:0; }
+  .cf-field{ opacity:0; transform:translateY(16px); transition:opacity .8s ease, transform .8s cubic-bezier(.16,1,.3,1), border-color .35s ease, box-shadow .35s ease; }
+  .contact-form.in-view .cf-field{ opacity:1; transform:none; }
+  .contact-form.in-view .cf-row:nth-of-type(1) .cf-field:nth-child(1){ transition-delay:.05s; }
+  .contact-form.in-view .cf-row:nth-of-type(1) .cf-field:nth-child(2){ transition-delay:.13s; }
+  .contact-form.in-view .cf-row:nth-of-type(2) .cf-field:nth-child(1){ transition-delay:.21s; }
+  .contact-form.in-view .cf-row:nth-of-type(2) .cf-field:nth-child(2){ transition-delay:.29s; }
+  .contact-form.in-view .cf-row:nth-of-type(3) .cf-field{ transition-delay:.37s; }
+  .contact-form.in-view > .cf-field{ transition-delay:.45s; }
+  .cf-field label{ transition:color .3s ease, letter-spacing .3s ease, transform .3s ease; }
+  .cf-field:focus-within label{ color:var(--gold); letter-spacing:0.22em; transform:translateX(3px); }
+  .cf-field input, .cf-field textarea{ transition:border-color .35s ease, box-shadow .35s ease, background .35s ease; }
+  .cf-field input:focus, .cf-field textarea:focus{ border-color:var(--gold-soft); background:#0e1424;
+    box-shadow:0 0 0 3px rgba(240,168,50,0.14), 0 8px 30px rgba(240,168,50,0.07); }
+  #contactForm button[type="submit"]{ width:100%; padding:18px 26px; font-size:13px; letter-spacing:0.22em; animation:cfpulse 2.8s ease-in-out infinite; }
+  #contactForm button[type="submit"]:hover{ animation-play-state:paused; }
+  @keyframes cfpulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(240,168,50,0.4); } 55%{ box-shadow:0 0 0 14px rgba(240,168,50,0); } }
+  .cf-note{ text-align:center; transition:color .4s ease; }
+  @media (max-width:600px){ .cf-stage .contact-form{ padding:28px 20px 24px; } }
+  @media (prefers-reduced-motion: reduce){
+    .cf-stage::before{ animation:none; }
+    #contactForm button[type="submit"]{ animation:none; }
+    .cf-field{ opacity:1; transform:none; transition:border-color .35s ease, box-shadow .35s ease; }
+  }
+
   /* ---------- Responsive ---------- */
   @media (max-width:920px){
     .about-grid, .skills-wrap{ grid-template-columns:1fr; gap:40px; }
@@ -905,6 +940,98 @@
     .lx-stagger > *{ opacity:1 !important; transform:none !important; transition:none !important; }
     .lx-ripple{ display:none; }
   }
+
+  /* ---------- v8: cinematic layer (inspired by reference, original implementation) ---------- */
+  #v8progress{ position:fixed; top:0; left:0; height:2px; width:100%; z-index:1001;
+    background:linear-gradient(90deg, var(--gold, #f0a832), #e8b35b); transform-origin:0 50%; transform:scaleX(0); pointer-events:none; }
+  .v8mask{ display:block; overflow:hidden; }
+  .v8mask-in{ display:block; transform:translateY(115%); transition:transform 1.15s cubic-bezier(.22,1,.36,1); will-change:transform; }
+  .v8mask-in.v8in{ transform:translateY(0); }
+  .eyebrow-title.reveal{ transform:none; }
+  .eyebrow-title.reveal .kicker{ display:inline-block; opacity:0; transform:translateY(10px); transition:opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+  .eyebrow-title.reveal.in-view .kicker{ opacity:1; transform:none; }
+  .hero-bg{ will-change:transform; transform:scale(1.15); transition:transform 2.6s cubic-bezier(.22,1,.36,1); }
+  .hero.v8settled .hero-bg{ transform:scale(1); }
+  img.v8plx{ will-change:transform; }
+  @media (prefers-reduced-motion: reduce){
+    .v8mask-in{ transform:none; transition:none; }
+    .hero-bg{ transform:none !important; transition:none; }
+    img.v8plx{ transform:none !important; }
+    #v8progress{ display:none; }
+    .eyebrow-title.reveal .kicker{ opacity:1; transform:none; transition:none; }
+  }
+
+  /* ---------- v9: pinned horizontal services chapter ---------- */
+  #services.v9hz{ padding-top:0; padding-bottom:0; }
+  #services.v9hz .container{ max-width:none; padding:0; margin:0; }
+  .v9run{ position:relative; }
+  .v9stick{ position:sticky; top:0; height:100vh; overflow:hidden; display:flex; flex-direction:column; justify-content:center; }
+  .v9head{ position:absolute !important; top:clamp(84px,12vh,120px); left:clamp(24px,6vw,90px); z-index:3; margin:0; }
+  .v9track{ display:flex; gap:2px; width:max-content;
+    will-change:transform; position:relative; z-index:2; }
+  .v9track .service-card{ outline:1px solid var(--line); }
+  .v9track .service-card:first-child{ margin-left:clamp(24px,6vw,90px); }
+  .v9track .service-card:last-child{ margin-right:clamp(24px,6vw,90px); }
+  .v9track .service-card{ flex:0 0 auto; width:min(430px, 78vw); min-height:min(52vh, 340px); display:flex; flex-direction:column; justify-content:center; }
+  .v9arc{ position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
+  .v9counter{ position:absolute; bottom:clamp(20px,5vh,44px); left:clamp(24px,6vw,90px); right:clamp(24px,6vw,90px); z-index:3;
+    display:flex; align-items:center; gap:18px; font-family:'Space Grotesk',sans-serif; font-size:12px; letter-spacing:0.22em; color:var(--muted); }
+  .v9counter .v9num{ color:var(--gold); font-size:14px; }
+  .v9cline{ flex:1; height:1px; background:var(--line); position:relative; overflow:hidden; }
+  .v9cline i{ position:absolute; inset:0; background:linear-gradient(90deg, var(--gold), #e8b35b); transform-origin:0 50%; transform:scaleX(0); }
+
+  /* ---------- v10: social designs grid + experience skeleton ---------- */
+  #social-designs{ padding:100px 0 110px; }
+  .sd-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .sd-item{ position:relative; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow); aspect-ratio:4/5; background:var(--panel); }
+  .sd-item img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.16,1,.3,1); }
+  .sd-item:hover img{ transform:scale(1.05); }
+  .sd-item.sd-wide{ grid-column:1 / -1; aspect-ratio:1200 / 526; }
+  .strat-strip{ display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin:0 0 52px; }
+  .strat-step{ position:relative; padding:22px 18px 20px; border:1px solid var(--line); background:var(--panel); overflow:hidden; transition:transform .55s cubic-bezier(.16,1,.3,1), border-color .55s ease, box-shadow .55s ease; }
+  .strat-step::before{ content:''; position:absolute; left:0; top:0; height:2px; width:0; background:linear-gradient(90deg, var(--gold), rgba(240,168,50,0)); transition:width .7s cubic-bezier(.16,1,.3,1); }
+  .strat-step:hover{ transform:translateY(-6px); border-color:rgba(240,168,50,.45); box-shadow:0 20px 44px rgba(0,0,0,.45); }
+  .strat-step:hover::before{ width:100%; }
+  .strat-num{ font-family:'Space Grotesk', sans-serif; font-size:11px; letter-spacing:.24em; color:var(--gold-soft); }
+  .strat-step h3{ font-size:17px; margin:12px 0 8px; letter-spacing:-0.01em; }
+  .strat-step p{ font-size:13.5px; line-height:1.62; color:var(--muted); margin:0; }
+  .strat-note{ display:flex; align-items:center; gap:16px; margin:0 0 44px; }
+  .strat-note span{ font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-soft); white-space:nowrap; }
+  .strat-note::after{ content:''; height:1px; flex:1; background:linear-gradient(90deg, rgba(240,168,50,.45), rgba(240,168,50,0)); }
+  @media (max-width:1024px){ .strat-strip{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:720px){ .strat-strip{ grid-template-columns:1fr 1fr; gap:10px; } .strat-step{ padding:16px 14px 16px; } .strat-step h3{ font-size:15px; } .strat-step p{ font-size:12.5px; } .strat-note{ margin-bottom:34px; } }
+  @media (prefers-reduced-motion: reduce){ .strat-step, .strat-step::before{ transition:none; } .strat-step:hover{ transform:none; } }
+  #photography{ padding:100px 0 110px; }
+  .ph-grid{ display:flex; flex-wrap:wrap; justify-content:center; gap:18px; margin-bottom:64px; }
+  .ph-grid:last-child{ margin-bottom:0; }
+  .ph-item{ position:relative; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow); aspect-ratio:4/5; background:var(--panel); width:calc((100% - 54px) / 4); }
+  .ph-item img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s cubic-bezier(.16,1,.3,1), filter .8s; }
+  .ph-item:hover img{ transform:scale(1.06); filter:brightness(1.07); }
+  .ph-item::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(240,168,50,0) 55%, rgba(240,168,50,.14)); opacity:0; transition:opacity .6s ease; pointer-events:none; }
+  .ph-item:hover::after{ opacity:1; }
+  .ph-label{ display:flex; align-items:center; gap:16px; margin:0 0 28px; }
+  .ph-label span{ font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-soft); white-space:nowrap; }
+  .ph-label::after{ content:''; height:1px; flex:1; background:linear-gradient(90deg, rgba(240,168,50,.45), rgba(240,168,50,0)); }
+  @media (max-width:1024px){ .ph-item{ width:calc((100% - 36px) / 3); } }
+  @media (max-width:720px){ .ph-grid{ gap:12px; } .ph-item{ width:calc((100% - 12px) / 2); } }
+  .elh-open{ margin-top:18px; }
+  .project-figure.elh-fig{ aspect-ratio:4/3; }
+  .project-figure.elh-fig img{ width:100%; height:100%; object-fit:cover; object-position:top; }
+  @media (min-width:901px){
+    .proj-grid{ display:grid; grid-template-columns:1fr 1fr; gap:64px 56px; padding:64px 0; border-bottom:1px solid var(--line); }
+    .proj-grid .project-row, .proj-grid .project-row.flip{ grid-template-columns:1fr; gap:26px; padding:0; border:0; align-content:start; }
+    .proj-grid .project-row .project-copy, .proj-grid .project-row.flip .project-copy{ order:2; }
+    .proj-grid .project-row .project-figure, .proj-grid .project-row.flip .project-figure{ order:1; }
+  }
+  @media (max-width:1024px){ .sd-grid{ grid-template-columns:repeat(3,1fr); } }
+  @media (max-width:720px){ .sd-grid{ grid-template-columns:repeat(2,1fr); gap:12px; } }
+  .xp-list{ max-width:760px; margin:0 auto; }
+  .xp-item{ position:relative; padding:26px 0 26px 34px; border-left:1px solid var(--line); }
+  .xp-item::before{ content:''; position:absolute; left:-5px; top:36px; width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 0 12px rgba(240,168,50,0.5); }
+  .xp-item .xp-years{ font-family:'Space Grotesk',sans-serif; font-size:12px; letter-spacing:0.18em; color:var(--gold); display:block; margin-bottom:8px; }
+  .xp-item h3{ font-size:24px; color:#f2f5fb; margin-bottom:4px; }
+  .xp-item .xp-place{ color:var(--muted); font-size:15px; letter-spacing:0.06em; display:block; margin-bottom:10px; }
+  .xp-item p{ color:var(--muted); font-size:16px; margin:0; }
 </style>
 
 <meta name="description" content="SEIFSIDE — Brand & Creative Designer specializing in brand identity, creative direction, campaign design and visual systems.">
@@ -1158,7 +1285,7 @@
       <h2>A Look At The Work</h2>
     </div>
   </div>
-<div class="reel-row reel-row-1"><div class="reel-track"><div class="reel-item"><img src="images/reel/sm-01.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-02.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-03.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-04.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-05.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-06.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-07.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-08.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-01.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-02.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-03.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-04.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-05.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-06.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-07.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-08.jpg" alt="Social media design" loading="lazy"></div></div></div><div class="reel-row reel-row-2"><div class="reel-track"><div class="reel-item"><img src="images/reel/sm-09.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-10.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-11.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-12.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-13.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-14.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-15.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-09.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-10.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-11.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-12.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-13.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-14.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-15.jpg" alt="Social media design" loading="lazy"></div></div></div>
+<div class="reel-row reel-row-1"><div class="reel-track"><div class="reel-item"><img src="images/reel/sm-01.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-10.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-11.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-01.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-10.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-11.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-01.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-10.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-11.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-01.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-10.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-11.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-01.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-10.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-11.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-01.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-10.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-11.jpg" alt="Social media design" loading="lazy"></div></div></div><div class="reel-row reel-row-2"><div class="reel-track"><div class="reel-item"><img src="images/reel/sm-12.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-13.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-14.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-15.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-12.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-13.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-14.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-15.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-12.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-13.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-14.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-15.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-12.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-13.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-14.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-15.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-12.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-13.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-14.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-15.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-12.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-13.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-14.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-15.jpg" alt="Social media design" loading="lazy"></div></div></div>
 </section>
 
 <section id="about">
@@ -1170,13 +1297,13 @@
       <div class="about-copy reveal reveal-delay-1">
         <span class="kicker">About Me</span>
         <h2>I Design Brands People Remember.</h2>
-        <p class="lede">I'm <b>Seif Ahmed</b>, a Brand &amp; Creative Designer with 4+ years of agency and freelance experience across branding, advertising, social media, print and visual communication.</p>
+        <p class="lede">I'm <b>Seif Ahmed</b>, a Brand &amp; Creative Designer with 5+ years of agency and freelance experience across branding, advertising, social media, print and visual communication.</p>
         <p>I work between strategy and execution — turning ideas into visual systems that are clear, distinctive and built to communicate. Whether it's a brand identity, a campaign or a social media presence, I focus on creating work with a clear idea behind every visual decision.</p>
         <p>Great design is more than aesthetics — it's a tool for communication, emotion and connection. I can think like a creative director, build a brand, shape a campaign and execute the final visual myself.</p>
         <span class="signoff">Every pixel has a reason.</span>
         <div class="meta-row">
           <div><span>Based in</span>Shubra, Cairo, Egypt</div>
-          <div><span>Experience</span>4+ years</div>
+          <div><span>Experience</span>5+ years</div>
           <div><span>Languages</span>Arabic (Native), English (Good)</div>
         </div>
       </div>
@@ -1231,44 +1358,87 @@
 </section>
 
 <div id="work"></div>
+
+<!-- v10-pending: Experience section skeleton. Fill .xp-list with one .xp-item per role, then remove style="display:none". -->
+<section id="experience">
+  <div class="container">
+    <div class="eyebrow-title reveal">
+      <span class="kicker">Experience</span>
+      <h2>Where I've Worked.</h2>
+    </div>
+    <div class="xp-list">
+      <div class="xp-item reveal"><span class="xp-years">Jan 2026 – Jul 2026</span><h3>Graphic Designer <span style="color:var(--muted); font-size:0.7em;">(Part-time)</span></h3><span class="xp-place">B Media</span><p>Brand and social media design for agency clients, from campaign visuals to identity pieces.</p></div>
+      <div class="xp-item reveal"><span class="xp-years">Jan 2026 – Mar 2026</span><h3>Graphic Designer <span style="color:var(--muted); font-size:0.7em;">(Full-time)</span></h3><span class="xp-place">Tarek Nour Communications</span><p>Advertising and campaign design across print and social.</p></div>
+      <div class="xp-item reveal"><span class="xp-years">Sep 2025 – Feb 2026</span><h3>Design Team Lead</h3><span class="xp-place">OCD Company</span><p>Led the design team and owned the brand's visual output end to end.</p></div>
+      <div class="xp-item reveal"><span class="xp-years">Sep 2024 – Aug 2025</span><h3>Graphic Designer</h3><span class="xp-place">Via Advertising Agency</span><p>Identity, layout and advertising design for agency clients.</p></div>
+      <div class="xp-item reveal"><span class="xp-years">Sep 2023 – Sep 2024</span><h3>Graphic Designer</h3><span class="xp-place">Dr Print</span><p>Print design and production-ready artwork.</p></div>
+      <div class="xp-item reveal"><span class="xp-years">Jan 2023 – Present</span><h3>Freelance Graphic Designer</h3><span class="xp-place">Self-employed</span><p>Independent brand, social media and presentation design for direct clients.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="branding">
   <div class="container">
     <div class="eyebrow-title reveal">
-      <span class="kicker">Selected Work</span>
-      <h2>Branding</h2>
-      <p style="max-width:600px; margin:18px auto 0; color:var(--muted); font-size:18px;">A selection of identities, campaigns and visual systems built across different industries.</p>
+      <span class="kicker">Brand Strategy &amp; Identity</span>
+      <h2>Brands Built On Strategy, Not Guesswork.</h2>
+      <p style="max-width:660px; margin:18px auto 0; color:var(--muted); font-size:18px;">I work as a strategist before I work as a designer. Positioning, audience and voice come first, then the identity system that carries them, then the rollout that keeps the brand saying the same thing everywhere it shows up.</p>
     </div>
 
+    <div class="strat-strip">
+      <div class="strat-step reveal"><span class="strat-num">01</span><h3>Positioning</h3><p>The space the brand can own, and the one sentence that explains why it should be chosen.</p></div>
+      <div class="strat-step reveal reveal-delay-1"><span class="strat-num">02</span><h3>Audience</h3><p>Who it speaks to, what they already believe, and what has to change in their mind.</p></div>
+      <div class="strat-step reveal reveal-delay-2"><span class="strat-num">03</span><h3>Voice</h3><p>Tone, language and message hierarchy, so every post and every page lands on the same note.</p></div>
+      <div class="strat-step reveal"><span class="strat-num">04</span><h3>Identity System</h3><p>Logo, type, colour and layout rules that hold together across print, screen and packaging.</p></div>
+      <div class="strat-step reveal reveal-delay-1"><span class="strat-num">05</span><h3>Rollout</h3><p>Applying the system across campaigns, social, decks and packaging, so the brand looks like itself everywhere.</p></div>
+    </div>
+
+    <div class="strat-note reveal"><span>Selected Identities &middot; Strategy Carried Through To Execution</span></div>
+
+    <div class="proj-grid">
     <div class="project-row reveal">
-      <div class="project-figure zoomable"><img src="images/p04.jpg" alt="3algny for medical branding"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="project-figure elh-fig zoomable"><img src="images/cover-osoul.jpg" alt="Osoul Vision real estate branding"><div class="zoom-hint"><span>⤢</span></div></div>
       <div class="project-copy">
         <div class="num">01</div>
-        <h3>3algny — for medical</h3>
-        <p>A full healthcare identity system: logo explorations, wordmarks, app icons, colour palette, editorial posters, service cards, packaging, mobile app UI, and stationery — built around trust, care and easy access to medical service.</p>
-        <div class="tags"><span>Logo &amp; Identity</span><span>Mobile App UI</span><span>Packaging</span><span>Stationery</span></div>
-        <a class="behance-link magnetic" href="https://www.behance.net/seifahmed98" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 5h9M2 12h7.5a3 3 0 0 1 0 6H2V5h6a3 3 0 0 1 0 6"/><path d="M14 15c1 2 5 2 6 0M14 12c0-2 1.5-3.5 3.5-3.5S21 10 21 12h-7Z"/></svg><span>View on Behance</span></a>
+        <h3>Osoul Vision &mdash; Real Estate</h3>
+        <p>Built around one question: how does a real estate broker earn trust before showing a single property? Property ads usually lead with numbers, down payments, instalments and discounts, but the decision rests on trust, and trust starts with identity. The strategy was authenticity as the guarantee: a free-hand Arabic wordmark and a purebred Arabian horse in launch pose, in deep blue, with a voice that is clear, direct and quietly premium.</p>
+        <div class="tags"><span>Brand Strategy</span><span>Positioning</span><span>Logo &amp; Identity</span><span>Arabic Lettering</span><span>Campaigns</span></div>
+        <button class="deck-open magnetic btn-ghost elh-open" data-deck="osoul">View Full Case Study</button>
       </div>
     </div>
 
     <div class="project-row flip reveal">
-      <div class="project-figure zoomable"><img src="images/p05.jpg" alt="Redmed Tour branding"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="project-figure elh-fig zoomable"><img src="images/cover-redmed.jpg" alt="Redmed Tour branding"><div class="zoom-hint"><span>⤢</span></div></div>
       <div class="project-copy">
         <div class="num">02</div>
         <h3>Redmed Tour</h3>
-        <p>Travel and tourism branding built on a warm burgundy and gold palette — logo system, editorial posters, service cards, mobile app UI, boarding pass concept, stationery and merchandise for a brand about journeys that stay with you.</p>
+        <p>Positioned as the brand of journeys that stay with you, then built into a travel and tourism identity on a warm burgundy and gold palette: logo system, editorial posters, service cards, mobile app UI, boarding pass concept, stationery and merchandise.</p>
         <div class="tags"><span>Travel Branding</span><span>Mobile App UI</span><span>Merchandise</span></div>
         <a class="behance-link magnetic" href="https://www.behance.net/seifahmed98" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 5h9M2 12h7.5a3 3 0 0 1 0 6H2V5h6a3 3 0 0 1 0 6"/><path d="M14 15c1 2 5 2 6 0M14 12c0-2 1.5-3.5 3.5-3.5S21 10 21 12h-7Z"/></svg><span>View on Behance</span></a>
       </div>
     </div>
 
     <div class="project-row reveal">
-      <div class="project-figure zoomable"><img src="images/p06.jpg" alt="Here to Heal branding"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="project-figure elh-fig zoomable"><img src="images/cover-heal.jpg" alt="Here to Heal branding"><div class="zoom-hint"><span>⤢</span></div></div>
       <div class="project-copy">
         <div class="num">03</div>
         <h3>Here to Heal</h3>
-<p>A medical tourism identity built around a distinctly Egyptian visual language — balancing heritage, trust and a contemporary healthcare experience.</p>
+<p>Positioned at the meeting point of heritage and modern care, and expressed through a distinctly Egyptian visual language: a medical tourism identity that balances trust with a contemporary healthcare experience.</p>
 <div class="tags"><span>Brand Identity</span><span>Egyptian Visual Language</span><span>Medical Tourism</span><span>Art Direction</span></div>
 </div>
+    </div>
+
+    <div class="project-row flip reveal">
+      <div class="project-figure elh-fig zoomable"><img src="images/cover-elh.jpg" alt="ELHhanfy auto service branding"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="project-copy">
+        <div class="num">04</div>
+        <h3>ELHhanfy &mdash; Auto Service</h3>
+        <p>Built from the problem up: most auto workshops look the same, so the strategy was a brand that feels reliable, professional, modern and memorable. The identity, colour psychology, before and after, social designs and mockups all follow that one idea.</p>
+        <div class="tags"><span>Brand Strategy</span><span>Logo &amp; Identity</span><span>Colour Psychology</span><span>Social Media</span><span>Mockups</span></div>
+        <button class="deck-open magnetic btn-ghost elh-open" data-deck="elh">View Full Case Study</button>
+        <a class="behance-link magnetic" href="https://www.behance.net/gallery/244987369/ELHhanfy-Auto-Service-Branding" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 5h9M2 12h7.5a3 3 0 0 1 0 6H2V5h6a3 3 0 0 1 0 6"/><path d="M14 15c1 2 5 2 6 0M14 12c0-2 1.5-3.5 3.5-3.5S21 10 21 12h-7Z"/></svg><span>View on Behance</span></a>
+      </div>
+    </div>
     </div>
 
   </div>
@@ -1443,6 +1613,102 @@
   </div>
 </section>
 
+
+<section id="social-designs">
+  <div class="container">
+    <div class="eyebrow-title reveal">
+      <span class="kicker">Social Media Designs</span>
+      <h2>Made To Stop The Scroll.</h2>
+    </div>
+        <div class="sd-grid">
+      <div class="sd-item sd-wide reveal zoomable"><img src="images/reel/sm-16.jpg" alt="Asool real estate campaign - wide banner" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-20.jpg" alt="Dolchi dessert campaign" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-17.jpg" alt="Asool real estate campaign poster" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-24.jpg" alt="Flowers City - Blooming Love" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable"><img src="images/reel/sm-18.jpg" alt="Asool real estate campaign poster" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-21.jpg" alt="Dolchi - Quiet Indulgence" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-19.jpg" alt="Asool real estate campaign poster" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-22.jpg" alt="Dolchi - Crafted by Hand" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable"><img src="images/reel/sm-23.jpg" alt="Dolchi - Pure Decadence" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-25.jpg" alt="Flowers City - El Expreso Life" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable"><img src="images/reel/sm-26.jpg" alt="Bro Media - We shoot with a concept" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-27.jpg" alt="Bro Media - Why choose Bro Media" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-28.jpg" alt="Bro Media - Video builds trust" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-29.jpg" alt="Bro Media - Tease before you open" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable"><img src="images/reel/sm-30.jpg" alt="Bro Media - First 3 seconds" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-31.jpg" alt="OHPAIR fashion social post 1" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-32.jpg" alt="OHPAIR fashion social post 2" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-33.jpg" alt="OHPAIR fashion social post 3" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable"><img src="images/reel/sm-34.jpg" alt="OHPAIR fashion social post 4" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-35.jpg" alt="OHPAIR fashion social post 5" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-36.jpg" alt="OHPAIR fashion social post 6" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-37.jpg" alt="OHPAIR fashion social post 7" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable"><img src="images/reel/sm-38.jpg" alt="Fashion and accessories social post 1" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-39.jpg" alt="Fashion and accessories social post 2" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-40.jpg" alt="Fashion and accessories social post 3" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-41.jpg" alt="Fashion and accessories social post 4" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable"><img src="images/reel/sm-42.jpg" alt="Fashion and accessories social post 5" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-43.jpg" alt="Fashion and accessories social post 6" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-44.jpg" alt="Fashion and accessories social post 7" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-45.jpg" alt="Fashion and accessories social post 8" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable"><img src="images/reel/sm-46.jpg" alt="Fashion and accessories social post 9" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-47.jpg" alt="Fashion and accessories social post 10" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-48.jpg" alt="Fashion and accessories social post 11" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-49.jpg" alt="Fashion and accessories social post 12" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable"><img src="images/reel/sm-50.jpg" alt="Fashion and accessories social post 13" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-51.jpg" alt="Fashion and accessories social post 14" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-52.jpg" alt="Fashion and accessories social post 15" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-53.jpg" alt="Fashion and accessories social post 16" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable"><img src="images/reel/sm-54.jpg" alt="Fashion and accessories social post 17" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-55.jpg" alt="Fashion and accessories social post 18" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-01.jpg" alt="Social media design 1" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-10.jpg" alt="Social media design 3" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable"><img src="images/reel/sm-11.jpg" alt="Social media design 4" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-12.jpg" alt="Social media design 5" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-13.jpg" alt="Social media design 6" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-14.jpg" alt="Social media design 7" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="sd-item reveal zoomable"><img src="images/reel/sm-15.jpg" alt="Social media design 8" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+    
+    </div>
+  </div>
+</section>
+
+<section id="photography">
+  <div class="container">
+    <div class="eyebrow-title reveal">
+      <span class="kicker">Photography</span>
+      <h2>Seen Through The Lens.</h2>
+      <p style="max-width:620px; margin:18px auto 0; color:var(--muted); font-size:18px;">Image-led work where the photograph carries the story and the design frames it.</p>
+    </div>
+    <div class="ph-label reveal"><span>MG Hotels &amp; Resorts</span></div>
+    <div class="ph-grid">
+      <div class="ph-item reveal zoomable"><img src="images/photo/mg-01.jpg" alt="MG Hotels and Resorts 1" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable reveal-delay-1"><img src="images/photo/mg-02.jpg" alt="MG Hotels and Resorts 2" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable reveal-delay-2"><img src="images/photo/mg-03.jpg" alt="MG Hotels and Resorts 3" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable reveal-delay-3"><img src="images/photo/mg-04.jpg" alt="MG Hotels and Resorts 4" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable"><img src="images/photo/mg-05.jpg" alt="MG Hotels and Resorts 5" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable reveal-delay-1"><img src="images/photo/mg-06.jpg" alt="MG Hotels and Resorts 6" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable reveal-delay-2"><img src="images/photo/mg-07.jpg" alt="MG Hotels and Resorts 7" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable reveal-delay-3"><img src="images/photo/mg-08.jpg" alt="MG Hotels and Resorts 8" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable"><img src="images/photo/mg-09.jpg" alt="MG Hotels and Resorts 9" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable reveal-delay-1"><img src="images/photo/mg-10.jpg" alt="MG Hotels and Resorts 10" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable reveal-delay-2"><img src="images/photo/mg-11.jpg" alt="MG Hotels and Resorts 11" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+    </div>
+    <div class="ph-label reveal"><span>LORINO &middot; Medical Wear</span></div>
+    <div class="ph-grid">
+      <div class="ph-item reveal zoomable"><img src="images/photo/lorino-01.jpg" alt="LORINO medical wear 1" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable reveal-delay-1"><img src="images/photo/lorino-02.jpg" alt="LORINO medical wear 2" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable reveal-delay-2"><img src="images/photo/lorino-03.jpg" alt="LORINO medical wear 3" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable reveal-delay-3"><img src="images/photo/lorino-04.jpg" alt="LORINO medical wear 4" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable"><img src="images/photo/lorino-05.jpg" alt="LORINO medical wear 5" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable reveal-delay-1"><img src="images/photo/lorino-06.jpg" alt="LORINO medical wear 6" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable reveal-delay-2"><img src="images/photo/lorino-07.jpg" alt="LORINO medical wear 7" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable reveal-delay-3"><img src="images/photo/lorino-08.jpg" alt="LORINO medical wear 8" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="ph-item reveal zoomable"><img src="images/photo/lorino-09.jpg" alt="LORINO medical wear 9" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
+    </div>
+  </div>
+</section>
+
 <section id="results">
   <div class="container">
     <div class="eyebrow-title reveal">
@@ -1512,7 +1778,9 @@
       <a href="https://www.instagram.com/seif_designer17" target="_blank" rel="noopener">Instagram</a>
     </div>
 
+    <div class="cf-stage reveal">
     <form class="contact-form reveal" id="contactForm">
+      <div class="cf-head"><span class="kicker">One Message Away</span><p>Tell me what you're building, and I'll take it from there.</p></div>
       <input type="hidden" name="_subject" value="New project inquiry — SEIFSIDE site">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
@@ -1532,6 +1800,7 @@
       <button type="submit" class="btn-primary magnetic" style="border:0; cursor:pointer; margin-top:10px;">Send Message</button>
       <p class="cf-note" id="cfNote">Sends straight to my inbox — I usually reply within 24 hours.</p>
     </form>
+    </div>
 
     <p class="fine">Thanks for watching. <a href="#top">Back to top ↑</a></p>
   </div>
@@ -1554,7 +1823,9 @@
   // ---------- Full presentation deck viewer ----------
   (function(){
     const decks = {
-      heal: ['images/heal_presentation_1.jpg', 'images/heal_presentation_2.jpg']
+      heal: ['images/heal_presentation_1.jpg', 'images/heal_presentation_2.jpg'],
+      osoul: ['images/osoul/osoul-01.jpg', 'images/osoul/osoul-02.jpg', 'images/osoul/osoul-03.jpg', 'images/osoul/osoul-04.jpg', 'images/osoul/osoul-05.jpg', 'images/osoul/osoul-06.jpg', 'images/osoul/osoul-07.jpg', 'images/osoul/osoul-08.jpg', 'images/osoul/osoul-09.jpg', 'images/osoul/osoul-10.jpg', 'images/osoul/osoul-11.jpg', 'images/osoul/osoul-12.jpg', 'images/osoul/osoul-13.jpg', 'images/osoul/osoul-14.jpg', 'images/osoul/osoul-15.jpg', 'images/osoul/osoul-16.jpg', 'images/osoul/osoul-17.jpg', 'images/osoul/osoul-18.jpg', 'images/osoul/osoul-19.jpg', 'images/osoul/osoul-20.jpg', 'images/osoul/osoul-21.jpg'],
+      elh: ['images/elh/elh-1.jpg', 'images/elh/elh-2.jpg', 'images/elh/elh-3.jpg', 'images/elh/elh-4.jpg', 'images/elh/elh-5.jpg', 'images/elh/elh-6.jpg', 'images/elh/elh-7.jpg', 'images/elh/elh-8.jpg']
     };
     const viewer = document.getElementById('deckViewer');
     const scroll = document.getElementById('deckViewerScroll');
@@ -1877,6 +2148,161 @@
     });
   });
 })();
+</script>
+<script>
+  // ---------- v8: cinematic layer ----------
+  (function(){
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1) gold scroll progress bar
+    if(!reduced){
+      const bar = document.createElement('div');
+      bar.id = 'v8progress';
+      document.body.appendChild(bar);
+      let tick = false;
+      const upd = () => {
+        tick = false;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+      };
+      addEventListener('scroll', () => { if(!tick){ tick = true; requestAnimationFrame(upd); } }, {passive:true});
+      upd();
+    }
+
+    // 2) masked-line reveal for section headlines
+    const heads = document.querySelectorAll('section h2');
+    heads.forEach(h => {
+      if(h.closest('.hero')) return;
+      const parts = [];
+      (function split(node){
+        [...node.childNodes].forEach(n => {
+          if(n.nodeName === 'BR'){ parts.push(null); }
+          else parts.push(n.cloneNode(true));
+        });
+      })(h);
+      h.textContent = '';
+      let mask = null, idx = 0;
+      parts.forEach(p => {
+        if(p === null || !mask){
+          mask = document.createElement('span'); mask.className = 'v8mask';
+          const inner = document.createElement('span'); inner.className = 'v8mask-in';
+          inner.style.transitionDelay = (idx * 0.12) + 's';
+          mask.appendChild(inner); h.appendChild(mask); idx++;
+        }
+        if(p !== null) mask.firstChild.appendChild(p);
+      });
+    });
+    const hObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          e.target.querySelectorAll('.v8mask-in').forEach(m => m.classList.add('v8in'));
+          hObs.unobserve(e.target);
+        }
+      });
+    }, {threshold: 0.4});
+    document.querySelectorAll('section h2 .v8mask').forEach(m => hObs.observe(m.closest('h2')));
+
+    // 3) hero cinematic zoom-settle + parallax
+    const hero = document.querySelector('.hero');
+    const heroBg = document.querySelector('.hero-bg');
+    if(hero && heroBg && !reduced){
+      requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('v8settled')));
+      let hTick = false;
+      addEventListener('scroll', () => {
+        if(hTick) return; hTick = true;
+        requestAnimationFrame(() => {
+          hTick = false;
+          const r = hero.getBoundingClientRect();
+          if(r.bottom > 0 && r.top < innerHeight){
+            const p = Math.min(1, Math.max(0, -r.top / r.height));
+            heroBg.style.transform = 'scale(' + (1 + p * 0.08) + ') translateY(' + (p * 12) + '%)';
+            heroBg.style.transition = 'none';
+          }
+        });
+      }, {passive:true});
+    }
+
+    // 4) gentle parallax on case-study imagery
+    if(!reduced && matchMedia('(hover:hover)').matches){
+      const imgs = [...document.querySelectorAll('img.final, img.concept')];
+      imgs.forEach(i => i.classList.add('v8plx'));
+      let iTick = false;
+      const pUpd = () => {
+        iTick = false;
+        imgs.forEach(img => {
+          const r = img.getBoundingClientRect();
+          if(r.bottom < 0 || r.top > innerHeight) return;
+          const c = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; // -0.5..0.5
+          img.style.transform = 'translateY(' + (c * -14) + 'px)';
+        });
+      };
+      addEventListener('scroll', () => { if(!iTick){ iTick = true; requestAnimationFrame(pUpd); } }, {passive:true});
+    }
+  })();
+
+</script>
+<script>
+  // ---------- v9: pinned horizontal services chapter ----------
+  (function(){
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const small = window.matchMedia('(max-width: 860px)').matches || window.matchMedia('(hover: none)').matches;
+    const sec = document.getElementById('services');
+    if(!sec || reduced || small) return;
+    const container = sec.querySelector('.container');
+    const grid = sec.querySelector('.services-grid');
+    const head = sec.querySelector('.eyebrow-title');
+    if(!container || !grid || !head) return;
+
+    sec.classList.add('v9hz');
+    const run = document.createElement('div'); run.className = 'v9run';
+    const stick = document.createElement('div'); stick.className = 'v9stick';
+    stick.innerHTML = '<svg class="v9arc" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">'
+      + '<path d="M -60 560 Q 720 -240 1500 560" fill="none" stroke="rgba(240,168,50,0.22)" stroke-width="1.5" stroke-dasharray="2 10"/>'
+      + '<path class="v9draw" d="M -60 560 Q 720 -240 1500 560" fill="none" stroke="#f0a832" stroke-width="1.5" pathLength="1000" stroke-dasharray="1000" stroke-dashoffset="1000"/></svg>';
+
+    head.classList.add('v9head');
+    const track = document.createElement('div'); track.className = 'v9track';
+    [...grid.children].forEach(c => track.appendChild(c));
+    grid.remove();
+
+    const counter = document.createElement('div');
+    counter.className = 'v9counter';
+    counter.innerHTML = '<span class="v9num">01</span><span class="v9cline"><i></i></span><span>/ 06</span>';
+
+    stick.appendChild(head);
+    stick.appendChild(track);
+    stick.appendChild(counter);
+    run.appendChild(stick);
+    container.appendChild(run);
+
+    const n = track.children.length;
+    const draw = stick.querySelector('.v9draw');
+    const num = counter.querySelector('.v9num');
+    const fill = counter.querySelector('.v9cline i');
+    let max = 0;
+    function measure(){
+      max = Math.max(0, track.scrollWidth - innerWidth);
+      run.style.height = (innerHeight + max * 1.15) + 'px';
+    }
+    measure();
+    addEventListener('resize', measure);
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+    let tick = false;
+    function upd(){
+      tick = false;
+      const r = run.getBoundingClientRect();
+      const total = run.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / (total || 1)));
+      track.style.transform = 'translateX(' + (-max * p) + 'px)';
+      draw.style.strokeDashoffset = String(1000 * (1 - p));
+      num.textContent = String(Math.min(n, 1 + Math.floor(p * n))).padStart(2, '0');
+      fill.style.transform = 'scaleX(' + p + ')';
+    }
+    addEventListener('scroll', () => { if(!tick){ tick = true; requestAnimationFrame(upd); } }, {passive:true});
+    upd();
+  })();
+
 </script>
 </body>
 </html>
