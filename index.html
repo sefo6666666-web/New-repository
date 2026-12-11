@@ -2048,7 +2048,7 @@ h2.split-lines > span > span{display:block}
     function setup(opts){
       const host=opts.host; if(!host)return;
       const content=opts.content(host); if(!content)return;
-      const items=()=>[...content.querySelectorAll('.zoomable')];
+      const items=()=>{const z=[...content.querySelectorAll('.zoomable')];return z.length?z:[...content.querySelectorAll('.ph-item')];};
       const n=items().length;
       const stage=document.createElement('div'); stage.className='fx-stage';
       const btn=document.createElement('button'); btn.type='button'; btn.className='fx-folder';
@@ -2873,7 +2873,7 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
     in vec2 p; out vec2 vUv; void main(){ vUv=vec2(p.x*0.5+0.5,0.5-p.y*0.5); gl_Position=vec4(p,0.0,1.0); }`;
     var FS=`#version 300 es
     precision highp float;
-    uniform sampler2D uA,uB; uniform float uT,uTime; uniform vec2 uRes,uImgA,uImgB; uniform vec3 uGold,uBg;
+    uniform sampler2D uA,uB; uniform float uT,uTime; uniform vec2 uRes,uCss,uImgA,uImgB; uniform vec3 uGold,uBg;
     in vec2 vUv; out vec4 outCol;
     vec2 fitContain(vec2 uv, float paneAsp, vec2 img){
       float ia=img.x/max(img.y,1.0);
@@ -2881,14 +2881,24 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
       return (uv-0.5)/sc+0.5;
     }
     void main(){
-      vec2 px = vec2(vUv.x*uRes.x, vUv.y*uRes.y);
-      float paneH = uRes.y*0.96;
-      float paneW = paneH*0.8;
-      float gap   = max(6.0, uRes.y*0.030);
-      if(paneW*2.0+gap > uRes.x*0.96){ float k=(uRes.x*0.96-gap)/2.0/paneW; paneH*=k; paneW*=k; }
-      float total = paneW*2.0+gap;
-      float x0 = (uRes.x-total)*0.5;
-      float y0 = (uRes.y-paneH)*0.5;
+      float W = uCss.x, H = uCss.y;
+      vec2 px = vec2(vUv.x*W, vUv.y*H);
+      bool single = W < 760.0;
+      float margin = single ? 50.0 : max(10.0, W*0.03);
+      float gap    = max(8.0, W*0.014);
+      float paneW, paneH;
+      if(single){
+        paneW = min(W - 2.0*margin, H*0.94*0.8);
+        paneH = paneW/0.8;
+      } else {
+        paneH = H*0.96;
+        paneW = paneH*0.8;
+        float cap = (W - 2.0*margin - gap)*0.5;
+        if(paneW > cap){ paneW = cap; paneH = paneW/0.8; }
+      }
+      float total = single ? paneW : paneW*2.0+gap;
+      float x0 = (W-total)*0.5;
+      float y0 = (H-paneH)*0.5;
       float amp = sin(3.14159265*clamp(uT,0.0,1.0));
       float w = (sin(vUv.y*6.0+uTime*1.25)*0.016 + sin(vUv.y*13.0-uTime*0.85)*0.008)*amp;
       float b = (sin(vUv.x*3.2+uTime*0.5)*0.010)*amp;
@@ -2899,16 +2909,23 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
         l.x += w + uT; l.y += b;
         vec2 f = fitContain(l, paneAsp, uImgA);
         if(f.x>0.0 && f.x<1.0 && f.y>0.0 && f.y<1.0) col = texture(uA,f).rgb;
+        if(single){
+          vec2 l2 = l; l2.x -= 1.0;
+          vec2 g = fitContain(l2, paneAsp, uImgB);
+          if(g.x>0.0 && g.x<1.0 && g.y>0.0 && g.y<1.0) col = texture(uB,g).rgb;
+        }
         col *= 0.94 + 0.06*(1.0-pow(1.0-min(max(l.x,0.0),1.0),3.0));
-      } else if(px.x>=x0+paneW+gap && px.x<x0+total && px.y>=y0 && px.y<y0+paneH){
+      } else if(!single && px.x>=x0+paneW+gap && px.x<x0+total && px.y>=y0 && px.y<y0+paneH){
         vec2 l = vec2((px.x-(x0+paneW+gap))/paneW,(px.y-y0)/paneH);
         l.x += w + uT; l.y += b;
         vec2 f = fitContain(l, paneAsp, uImgB);
         if(f.x>0.0 && f.x<1.0 && f.y>0.0 && f.y<1.0) col = texture(uB,f).rgb;
         col *= 0.94 + 0.06*pow(min(max(l.x,0.0),1.0),3.0);
       }
-      float seam = smoothstep(gap*0.55+1.0, 0.0, abs(px.x-(x0+paneW+gap*0.5)));
-      col = mix(col, uGold*0.6, seam*0.30);
+      if(!single){
+        float seam = smoothstep(gap*0.55+1.0, 0.0, abs(px.x-(x0+paneW+gap*0.5)));
+        col = mix(col, uGold*0.6, seam*0.30);
+      }
       outCol = vec4(col,1.0);
     }`;
     function sh(type,src){ var sh=gl.createShader(type); gl.shaderSource(sh,src); gl.compileShader(sh);
@@ -2922,7 +2939,7 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
     var loc=gl.getAttribLocation(prog,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
     var U={t:gl.getUniformLocation(prog,'uT'),time:gl.getUniformLocation(prog,'uTime'),res:gl.getUniformLocation(prog,'uRes'),
            ia:gl.getUniformLocation(prog,'uImgA'),ib:gl.getUniformLocation(prog,'uImgB'),gold:gl.getUniformLocation(prog,'uGold'),
-           a:gl.getUniformLocation(prog,'uA'),b:gl.getUniformLocation(prog,'uB')};
+           a:gl.getUniformLocation(prog,'uA'),b:gl.getUniformLocation(prog,'uB'),css:gl.getUniformLocation(prog,'uCss')};
     gl.uniform3f(U.gold,0.941,0.659,0.247);
     var UB=gl.getUniformLocation(prog,'uBg'); gl.uniform3f(UB,0.027,0.039,0.086);
     gl.uniform1i(U.a,0); gl.uniform1i(U.b,1);
@@ -2963,7 +2980,7 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,a);
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,b);
       gl.uniform1f(U.t,t); gl.uniform1f(U.time,(now-start)/1000);
-      gl.uniform2f(U.res,cv.width,cv.height);
+      gl.uniform2f(U.res,cv.width,cv.height); gl.uniform2f(U.css,cv.clientWidth||1,cv.clientHeight||1);
       var ra=ratio[idx]||[1,1], rb=ratio[idx+1]||[1,1];
       gl.uniform2f(U.ia,ra[0],ra[1]); gl.uniform2f(U.ib,rb[0],rb[1]);
       gl.drawArrays(gl.TRIANGLES,0,3);
@@ -2986,11 +3003,16 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
     nx&&nx.addEventListener('click',function(e){e.stopPropagation();go(1);});
     cv.addEventListener('click',function(e){
       var r=cv.getBoundingClientRect(); var cxp=e.clientX-r.left;
-      var paneH=r.height*0.96, paneW=paneH*0.8, gap=Math.max(6,r.height*0.030);
-      if(paneW*2+gap > r.width*0.96){ var kk=(r.width*0.96-gap)/2/paneW; paneH*=kk; paneW*=kk; }
-      var total=paneW*2+gap, x0=(r.width-total)/2;
+      var W=r.width, H=r.height, single = W<760;
+      var margin = single?50:Math.max(10,W*0.03), gap=Math.max(8,W*0.014);
+      var paneW, paneH;
+      if(single){ paneW=Math.min(W-2*margin, H*0.94*0.8); paneH=paneW/0.8; }
+      else { paneH=H*0.96; paneW=paneH*0.8; var cap=(W-2*margin-gap)/2; if(paneW>cap){ paneW=cap; paneH=paneW/0.8; } }
+      var total = single?paneW:paneW*2+gap, x0=(W-total)/2;
       var target;
-      if(cxp < x0+paneW) target=idx; else if(cxp >= x0+paneW+gap) target=(idx+1)%n; else return;
+      if(cxp>=x0 && cxp<x0+paneW) target=idx;
+      else if(!single && cxp>=x0+paneW+gap && cxp<x0+total) target=(idx+1)%n;
+      else return;
       var card=deck.querySelector('.deck-card[data-i="'+target+'"]');
       if(card){ cards.forEach(function(c){c.classList.remove('is-active');}); card.classList.add('is-active');
         var im=card.querySelector('img'); if(im) im.click(); }
@@ -2999,5 +3021,28 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
   initWarp('socialDeck');
 })();
 </script>
+
+<style id="phone-fix">
+@media (max-width:760px){
+  #social-designs .deck-wrap.has-warp{height:clamp(420px,64vh,560px)!important;}
+  #social-designs .deck-nav.prev{left:6px!important;}
+  #social-designs .deck-nav.next{right:6px!important;}
+  #photography .photo-feed{column-count:2!important;padding:0 14px!important;column-gap:12px!important;}
+  #photography .photo-feed .ph-item{margin-bottom:12px!important;border-radius:10px!important;}
+}
+@media (max-width:380px){
+  #photography .photo-feed{column-count:2!important;padding:0 10px!important;}
+}
+</style>
+
+<style id="phone-fix2">
+@media (max-width:760px){
+  #lightbox .lightbox-nav{top:auto!important;bottom:16px!important;transform:none!important;width:46px!important;height:46px!important;font-size:26px!important;}
+  #lightbox #lbPrev{left:calc(50% - 86px)!important;}
+  #lightbox #lbNext{right:calc(50% - 86px)!important;}
+  #lightbox .lightbox-count{top:18px!important;bottom:auto!important;}
+  #lightbox img#lightboxImg{max-width:92vw!important;max-height:72vh!important;}
+}
+</style>
 </body>
 </html>
