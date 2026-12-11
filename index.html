@@ -1270,11 +1270,13 @@ body.no-scroll{overflow:visible!important;height:auto!important}
 .hstats b{display:block;font-family:'Playfair Display','Fraunces',serif;font-weight:500;font-size:clamp(30px,3.6vw,48px);line-height:1;color:var(--gold);margin-bottom:6px}
 .hstats span{color:#b6bfd3;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-family:'Space Grotesk',sans-serif}
 .hroles{margin-top:26px;color:#8f98ab;font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
-#approach{position:relative;background:#070a16;overflow:hidden;padding:clamp(60px,9vw,120px) 0 clamp(70px,9vw,120px)}
-#approachCanvas{position:absolute;left:0;top:0;width:58%;height:100%;z-index:0;pointer-events:none;display:block;opacity:.85}
-#approach .ap-wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 clamp(22px,5vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
-#approach h2{font-family:'Playfair Display','Fraunces',serif;font-weight:500;font-size:clamp(34px,4.4vw,62px);line-height:1.05;color:#f2f5fb;margin:14px 0 26px}
-#approach h2 em{color:var(--gold);font-style:italic}
+#approach{position:relative;background:#070a16;padding:clamp(50px,7vw,96px) 0 clamp(60px,8vw,110px)}
+.ap-logo{margin:0;position:relative;width:100%;aspect-ratio:1/1;max-width:520px;justify-self:center}
+#logoCanvas{width:100%;height:100%;display:block}
+.ap-wrap{max-width:1180px;margin:0 auto;padding:0 clamp(22px,5vw,60px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ap-stats{display:flex;flex-direction:column;gap:20px}
+#approach h2.unused{font-family:'Playfair Display','Fraunces',serif;font-weight:500;font-size:clamp(34px,4.4vw,62px);line-height:1.05;color:#f2f5fb;margin:14px 0 26px}
+#approach h2.unused em{color:var(--gold);font-style:italic}
 .ap-facts{display:flex;gap:34px;flex-wrap:wrap}
 .ap-facts b{display:block;font-family:'Playfair Display','Fraunces',serif;font-weight:500;font-size:clamp(28px,3.2vw,44px);color:var(--gold);line-height:1;margin-bottom:6px}
 .ap-facts span{color:#b6bfd3;font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-family:'Space Grotesk',sans-serif}
@@ -1291,8 +1293,8 @@ body.no-scroll{overflow:visible!important;height:auto!important}
  #hero{padding:88px 0 250px;min-height:100vh;align-items:flex-start}
  #heroStatue{width:70%;right:-14%;top:auto;bottom:-3%;height:40%;opacity:.8}
  #hero h1{font-size:clamp(34px,9vw,46px)}
- #approachCanvas{width:100%;height:46%;top:auto;bottom:0;opacity:.6}
- #approach .ap-wrap{grid-template-columns:1fr;padding-top:10px}
+ .ap-wrap{grid-template-columns:1fr;gap:24px}
+ .ap-logo{max-width:84vw}
 }
 </style>
 <body>
@@ -1358,17 +1360,12 @@ body.no-scroll{overflow:visible!important;height:auto!important}
   </div>
 </section>
 
-<section id="approach" aria-label="The approach">
-  <canvas id="approachCanvas" aria-hidden="true"></canvas>
+<section id="approach" aria-label="Seif Ahmed intro">
   <div class="ap-wrap">
-    <div>
-      <div class="hk">01 &mdash; The Approach</div>
-      <h2>Strategy before <em>styling.</em></h2>
+    <figure class="ap-logo"><canvas id="logoCanvas" aria-hidden="true"></canvas></figure>
+    <div class="ap-stats">
+      <div class="hk">SEIFSIDE</div>
       <div class="ap-facts"><div><b>5+</b><span>Years of experience</span></div><div><b>22</b><span>Years old</span></div></div>
-    </div>
-    <div>
-      <p class="hp" style="margin:0;max-width:560px">A mark is only worth the system under it. I build identities that hold up on a bag, a billboard and a phone screen &mdash; then hand over the rules that keep them alive.</p>
-      <p class="hp" style="margin:22px 0 0;max-width:560px;color:rgba(244,239,230,.5)">Branding, campaigns and social for food, fashion, hospitality and medical brands across Cairo.</p>
     </div>
   </div>
 </section>
@@ -1423,10 +1420,10 @@ body.no-scroll{overflow:visible!important;height:auto!important}
     setTimeout(go,1500);
   }
   sampler(document.getElementById('heroStatue').getAttribute('data-src'), 30000, 44, 'heroStatue');
-  var sc=document.createElement('canvas'); sc.width=340; sc.height=340;
-  var sx=sc.getContext('2d'), p2=new Path2D('M 300.0 40.0 L 360.8 239.2 L 560.0 300.0 L 360.8 360.8 L 300.0 560.0 L 239.2 360.8 L 40.0 300.0 L 239.2 239.2 Z'), ss=340/600;
-  sx.save(); sx.scale(ss,ss); sx.fillStyle='#fff'; sx.fill(p2); sx.restore();
-  sampler(sc.toDataURL(), 40000, 40, 'approachCanvas');
+  var SC=520, sc=document.createElement('canvas'); sc.width=SC; sc.height=SC;
+  var sx=sc.getContext('2d'), p2=new Path2D('M 421.19 301.92 C 374.13 306.82 338.65 326.38 357.46 370.78 L 387.68 442.14 C 410.24 495.41 382.15 521.35 374.93 509.74 L 320.70 422.47 C 285.46 365.77 251.50 359.30 204.70 390.53 L 145.53 430.04 C 121.44 446.11 115.63 429.57 136.13 399.69 L 171.04 348.84 C 194.01 315.36 174.31 295.67 137.51 279.95 L 96.89 262.59 C 72.52 252.18 38.78 217.46 52.84 207.70 C 66.62 198.12 144.06 231.05 210.53 240.79 C 236.31 244.57 262.30 238.40 239.44 189.98 L 221.20 151.34 C 202.27 111.26 340.36 35.21 328.61 60.75 L 322.56 73.90 C 311.68 97.54 302.09 120.88 296.32 146.39 L 282.86 205.90 C 272.92 249.82 249.94 272.51 192.30 280.95 L 216.94 288.52 C 244.83 297.10 276.57 321.82 291.94 345.31 L 331.62 406.00 L 321.94 367.13 C 308.62 313.69 333.21 289.56 372.70 281.64 L 395.69 277.03 C 313.78 271.42 263.13 235.03 316.73 114.67 L 319.96 174.44 C 322.93 229.47 360.75 257.86 427.29 242.40 L 503.39 224.73 L 538.30 218.46 C 546.25 217.04 552.76 221.93 547.37 227.86 L 508.00 271.18 L 495.33 283.60 C 487.66 291.11 477.88 296.03 467.05 297.16 L 421.19 301.92 Z'), s2=SC/Math.max(533,500);
+  sx.save(); sx.translate(-30*s2,-27*s2); sx.scale(s2,s2); sx.fillStyle='#fff'; sx.fill(p2); sx.restore();
+  sampler(sc.toDataURL(), 52000, 40, 'logoCanvas');
 })();
 </script>
 
