@@ -1224,6 +1224,23 @@
     .me32-copy{ order:2; padding:8px 22px 0; margin-top:-30px; position:relative; z-index:2; }
     .me32-copy h2{ font-size:44px; margin:10px 0 16px; }
   }
+
+/* ---- About: plate section, then the statue section ---- */
+#about{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;padding:130px 0 110px;}
+#about .about-plate{position:absolute;inset:0;z-index:0;pointer-events:none;}
+#about .about-plate img{width:100%;height:100%;object-fit:cover;object-position:64% 38%;opacity:.26;filter:saturate(.85) contrast(.95);}
+#about .container{position:relative;z-index:2;}
+#about::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg, rgba(6,9,18,.72) 0%, rgba(6,9,18,.55) 46%, rgba(6,9,18,0) 78%);}
+#about .about-copy{max-width:760px;}
+
+/* statue section: solid fill + fine texture behind the statue, nothing else restyled */
+#about-figure{position:relative;overflow:hidden;background:#080d19;}
+#about-figure::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;z-index:0;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.3'/></svg>");
+ mix-blend-mode:overlay;}
+#about-figure .container{position:relative;z-index:1;}
+#about-figure .about-portrait::after{display:none;}
+
 </style>
 
 <meta name="description" content="SEIFSIDE — Brand & Creative Designer specializing in brand identity, creative direction, campaign design and visual systems.">
@@ -1253,14 +1270,14 @@
 <div class="lightbox" id="lightbox">
   <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
   <button class="lightbox-nav lb-prev" id="lbPrev" aria-label="Previous image" hidden>&#8249;</button>
-  <img id="lightboxImg" src="" alt="">
+  <img id="lightboxImg" src="" alt="" loading="lazy" decoding="async">
   <button class="lightbox-nav lb-next" id="lbNext" aria-label="Next image" hidden>&#8250;</button>
   <div class="lb-count" id="lbCount" hidden></div>
 </div>
 
 <header class="site-nav" id="siteNav">
   <a href="#top" class="brand-lockup">
-    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='30%2027%20533%20500'%3E%3Cpath%20fill='%23ffffff'%20d='M%20421.19%20301.92%20C%20374.13%20306.82%20338.65%20326.38%20357.46%20370.78%20L%20387.68%20442.14%20C%20410.24%20495.41%20382.15%20521.35%20374.93%20509.74%20L%20320.70%20422.47%20C%20285.46%20365.77%20251.50%20359.30%20204.70%20390.53%20L%20145.53%20430.04%20C%20121.44%20446.11%20115.63%20429.57%20136.13%20399.69%20L%20171.04%20348.84%20C%20194.01%20315.36%20174.31%20295.67%20137.51%20279.95%20L%2096.89%20262.59%20C%2072.52%20252.18%2038.78%20217.46%2052.84%20207.70%20C%2066.62%20198.12%20144.06%20231.05%20210.53%20240.79%20C%20236.31%20244.57%20262.30%20238.40%20239.44%20189.98%20L%20221.20%20151.34%20C%20202.27%20111.26%20340.36%2035.21%20328.61%2060.75%20L%20322.56%2073.90%20C%20311.68%2097.54%20302.09%20120.88%20296.32%20146.39%20L%20282.86%20205.90%20C%20272.92%20249.82%20249.94%20272.51%20192.30%20280.95%20L%20216.94%20288.52%20C%20244.83%20297.10%20276.57%20321.82%20291.94%20345.31%20L%20331.62%20406.00%20L%20321.94%20367.13%20C%20308.62%20313.69%20333.21%20289.56%20372.70%20281.64%20L%20395.69%20277.03%20C%20313.78%20271.42%20263.13%20235.03%20316.73%20114.67%20L%20319.96%20174.44%20C%20322.93%20229.47%20360.75%20257.86%20427.29%20242.40%20L%20503.39%20224.73%20L%20538.30%20218.46%20C%20546.25%20217.04%20552.76%20221.93%20547.37%20227.86%20L%20508.00%20271.18%20L%20495.33%20283.60%20C%20487.66%20291.11%20477.88%20296.03%20467.05%20297.16%20L%20421.19%20301.92%20Z'/%3E%3C/svg%3E" alt="SEIFSIDE star mark">
+    <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='30%2027%20533%20500'%3E%3Cpath%20fill='%23ffffff'%20d='M%20421.19%20301.92%20C%20374.13%20306.82%20338.65%20326.38%20357.46%20370.78%20L%20387.68%20442.14%20C%20410.24%20495.41%20382.15%20521.35%20374.93%20509.74%20L%20320.70%20422.47%20C%20285.46%20365.77%20251.50%20359.30%20204.70%20390.53%20L%20145.53%20430.04%20C%20121.44%20446.11%20115.63%20429.57%20136.13%20399.69%20L%20171.04%20348.84%20C%20194.01%20315.36%20174.31%20295.67%20137.51%20279.95%20L%2096.89%20262.59%20C%2072.52%20252.18%2038.78%20217.46%2052.84%20207.70%20C%2066.62%20198.12%20144.06%20231.05%20210.53%20240.79%20C%20236.31%20244.57%20262.30%20238.40%20239.44%20189.98%20L%20221.20%20151.34%20C%20202.27%20111.26%20340.36%2035.21%20328.61%2060.75%20L%20322.56%2073.90%20C%20311.68%2097.54%20302.09%20120.88%20296.32%20146.39%20L%20282.86%20205.90%20C%20272.92%20249.82%20249.94%20272.51%20192.30%20280.95%20L%20216.94%20288.52%20C%20244.83%20297.10%20276.57%20321.82%20291.94%20345.31%20L%20331.62%20406.00%20L%20321.94%20367.13%20C%20308.62%20313.69%20333.21%20289.56%20372.70%20281.64%20L%20395.69%20277.03%20C%20313.78%20271.42%20263.13%20235.03%20316.73%20114.67%20L%20319.96%20174.44%20C%20322.93%20229.47%20360.75%20257.86%20427.29%20242.40%20L%20503.39%20224.73%20L%20538.30%20218.46%20C%20546.25%20217.04%20552.76%20221.93%20547.37%20227.86%20L%20508.00%20271.18%20L%20495.33%20283.60%20C%20487.66%20291.11%20477.88%20296.03%20467.05%20297.16%20L%20421.19%20301.92%20Z'/%3E%3C/svg%3E" alt="SEIFSIDE star mark" loading="lazy" decoding="async">
     <span>SEIFSIDE</span>
   </a>
   <nav class="links">
@@ -1474,21 +1491,31 @@
 </section>
 
 
-<section class="intro-reel">
-  <div class="container">
-    <div class="eyebrow-title reveal">
-      <span class="kicker">Before We Begin</span>
-      <h2>A Look At The Work</h2>
-    </div>
+<section id="about">
+  <div class="about-plate" aria-hidden="true"><img src="images/about-plate.jpg" alt="" loading="eager"></div>
+  <svg class="about-star" viewBox="30 27 533 500" aria-hidden="true"><path class="as-line" pathLength="1" d="M 421.19 301.92 C 374.13 306.82 338.65 326.38 357.46 370.78 L 387.68 442.14 C 410.24 495.41 382.15 521.35 374.93 509.74 L 320.70 422.47 C 285.46 365.77 251.50 359.30 204.70 390.53 L 145.53 430.04 C 121.44 446.11 115.63 429.57 136.13 399.69 L 171.04 348.84 C 194.01 315.36 174.31 295.67 137.51 279.95 L 96.89 262.59 C 72.52 252.18 38.78 217.46 52.84 207.70 C 66.62 198.12 144.06 231.05 210.53 240.79 C 236.31 244.57 262.30 238.40 239.44 189.98 L 221.20 151.34 C 202.27 111.26 340.36 35.21 328.61 60.75 L 322.56 73.90 C 311.68 97.54 302.09 120.88 296.32 146.39 L 282.86 205.90 C 272.92 249.82 249.94 272.51 192.30 280.95 L 216.94 288.52 C 244.83 297.10 276.57 321.82 291.94 345.31 L 331.62 406.00 L 321.94 367.13 C 308.62 313.69 333.21 289.56 372.70 281.64 L 395.69 277.03 C 313.78 271.42 263.13 235.03 316.73 114.67 L 319.96 174.44 C 322.93 229.47 360.75 257.86 427.29 242.40 L 503.39 224.73 L 538.30 218.46 C 546.25 217.04 552.76 221.93 547.37 227.86 L 508.00 271.18 L 495.33 283.60 C 487.66 291.11 477.88 296.03 467.05 297.16 L 421.19 301.92 Z"/><path class="as-fill" d="M 421.19 301.92 C 374.13 306.82 338.65 326.38 357.46 370.78 L 387.68 442.14 C 410.24 495.41 382.15 521.35 374.93 509.74 L 320.70 422.47 C 285.46 365.77 251.50 359.30 204.70 390.53 L 145.53 430.04 C 121.44 446.11 115.63 429.57 136.13 399.69 L 171.04 348.84 C 194.01 315.36 174.31 295.67 137.51 279.95 L 96.89 262.59 C 72.52 252.18 38.78 217.46 52.84 207.70 C 66.62 198.12 144.06 231.05 210.53 240.79 C 236.31 244.57 262.30 238.40 239.44 189.98 L 221.20 151.34 C 202.27 111.26 340.36 35.21 328.61 60.75 L 322.56 73.90 C 311.68 97.54 302.09 120.88 296.32 146.39 L 282.86 205.90 C 272.92 249.82 249.94 272.51 192.30 280.95 L 216.94 288.52 C 244.83 297.10 276.57 321.82 291.94 345.31 L 331.62 406.00 L 321.94 367.13 C 308.62 313.69 333.21 289.56 372.70 281.64 L 395.69 277.03 C 313.78 271.42 263.13 235.03 316.73 114.67 L 319.96 174.44 C 322.93 229.47 360.75 257.86 427.29 242.40 L 503.39 224.73 L 538.30 218.46 C 546.25 217.04 552.76 221.93 547.37 227.86 L 508.00 271.18 L 495.33 283.60 C 487.66 291.11 477.88 296.03 467.05 297.16 L 421.19 301.92 Z"/></svg>
+    <div class="container">
+    <div class="about-copy reveal reveal-delay-1">
+        <span class="kicker">About Me</span>
+        <h2>I Design Brands People Remember.</h2>
+        <p class="lede">I'm <b>Seif Ahmed</b>, a Brand &amp; Creative Designer with 5+ years of agency and freelance experience across branding, advertising, social media, print and visual communication.</p>
+        <p>I work between strategy and execution — turning ideas into visual systems that are clear, distinctive and built to communicate. Whether it's a brand identity, a campaign or a social media presence, I focus on creating work with a clear idea behind every visual decision.</p>
+        <p>Great design is more than aesthetics — it's a tool for communication, emotion and connection. I can think like a creative director, build a brand, shape a campaign and execute the final visual myself.</p>
+        <span class="signoff">Every pixel has a reason.</span>
+        <div class="meta-row">
+          <div><span>Based in</span>Shubra, Cairo, Egypt</div>
+          <div><span>Experience</span>5+ years</div>
+          <div><span>Languages</span>Arabic (Native), English (Good)</div>
+        </div>
+      </div>
   </div>
-<div class="reel-row reel-row-1"><div class="reel-track"><div class="reel-item"><img src="images/reel/sm-01.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-31.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-10.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-27.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-11.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-34.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/cover-osoul.jpg" alt="Social media design" loading="lazy" style="object-position:38% 50%"></div><div class="reel-item"><img src="images/reel/sm-36.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-28.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-01.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-31.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-10.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-27.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-11.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-34.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/cover-osoul.jpg" alt="Social media design" loading="lazy" style="object-position:38% 50%"></div><div class="reel-item"><img src="images/reel/sm-36.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-28.jpg" alt="Social media design" loading="lazy"></div></div></div><div class="reel-row reel-row-2"><div class="reel-track"><div class="reel-item"><img src="images/reel/sm-12.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-39.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-13.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-42.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-14.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-46.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-15.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-33.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-30.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-32.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-29.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-37.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-12.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-39.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-13.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-42.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-14.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-46.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-15.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-33.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-30.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-32.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-29.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-37.jpg" alt="Social media design" loading="lazy"></div></div></div>
 </section>
 
-<section id="about">
+<section id="about-figure">
   <div class="container">
     <div class="about-grid">
       <div class="about-portrait reveal">
-        <img src="images/about-statue.png" alt="Seif Ahmed — creative direction, sculpted">
+        <img src="images/about-statue.png" alt="Seif Ahmed — creative direction, sculpted" loading="lazy" decoding="async">
       </div>
       <div class="about-copy reveal reveal-delay-1">
         <span class="kicker">About Me</span>
@@ -1523,8 +1550,21 @@
         </div>
       </div>
     </div>
+  
   </div>
 </section>
+
+<section class="intro-reel">
+  <div class="container">
+    <div class="eyebrow-title reveal">
+      <span class="kicker">Before We Begin</span>
+      <h2>A Look At The Work</h2>
+    </div>
+  </div>
+<div class="reel-row reel-row-1"><div class="reel-track"><div class="reel-item"><img src="images/reel/sm-01.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-31.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-10.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-27.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-11.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-34.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/cover-osoul.jpg" alt="Social media design" loading="lazy" style="object-position:38% 50%"></div><div class="reel-item"><img src="images/reel/sm-36.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-28.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-01.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-31.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-10.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-27.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-11.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-34.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/cover-osoul.jpg" alt="Social media design" loading="lazy" style="object-position:38% 50%"></div><div class="reel-item"><img src="images/reel/sm-36.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-28.jpg" alt="Social media design" loading="lazy"></div></div></div><div class="reel-row reel-row-2"><div class="reel-track"><div class="reel-item"><img src="images/reel/sm-12.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-39.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-13.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-42.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-14.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-46.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-15.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-33.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-30.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-32.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-29.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-37.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-12.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-39.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-13.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-42.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-14.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-46.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-15.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-33.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-30.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-32.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-29.jpg" alt="Social media design" loading="lazy"></div><div class="reel-item"><img src="images/reel/sm-37.jpg" alt="Social media design" loading="lazy"></div></div></div>
+</section>
+
+
 
 <div id="work"></div>
 
@@ -1568,7 +1608,7 @@
 
     <div class="proj-grid">
     <div class="project-row reveal">
-      <div class="project-figure elh-fig zoomable"><img src="images/cover-heal.jpg" alt="Here to Heal branding"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="project-figure elh-fig zoomable"><img src="images/cover-heal.jpg" alt="Here to Heal branding" loading="lazy" decoding="async"><div class="zoom-hint"><span>⤢</span></div></div>
       <div class="project-copy">
         <div class="num">01</div>
         <h3>Here to Heal</h3>
@@ -1579,7 +1619,7 @@
     </div>
 
     <div class="project-row flip reveal">
-      <div class="project-figure elh-fig zoomable"><img src="images/cover-osoul.jpg" alt="Osoul Vision real estate branding"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="project-figure elh-fig zoomable"><img src="images/cover-osoul.jpg" alt="Osoul Vision real estate branding" loading="lazy" decoding="async"><div class="zoom-hint"><span>⤢</span></div></div>
       <div class="project-copy">
         <div class="num">02</div>
         <h3>Osoul Vision &mdash; Real Estate</h3>
@@ -1592,7 +1632,7 @@
     <div class="more-work-bar"><button type="button" class="more-work-btn" id="moreWorkBtn" aria-expanded="false"><span>More branding work</span><em>+ Redmed Tour &middot; ELHhanfy</em></button></div>
     <div class="more-work" id="moreWork" hidden>
     <div class="project-row reveal">
-      <div class="project-figure elh-fig zoomable"><img src="images/cover-redmed.jpg" alt="Redmed Tour branding"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="project-figure elh-fig zoomable"><img src="images/cover-redmed.jpg" alt="Redmed Tour branding" loading="lazy" decoding="async"><div class="zoom-hint"><span>⤢</span></div></div>
       <div class="project-copy">
         <div class="num">03</div>
         <h3>Redmed Tour</h3>
@@ -1604,7 +1644,7 @@
     </div>
 
     <div class="project-row flip reveal">
-      <div class="project-figure elh-fig zoomable"><img src="images/cover-elh.jpg" alt="ELHhanfy auto service branding"><div class="zoom-hint"><span>⤢</span></div></div>
+      <div class="project-figure elh-fig zoomable"><img src="images/cover-elh.jpg" alt="ELHhanfy auto service branding" loading="lazy" decoding="async"><div class="zoom-hint"><span>⤢</span></div></div>
       <div class="project-copy">
         <div class="num">04</div>
         <h3>ELHhanfy &mdash; Auto Service</h3>
@@ -1628,7 +1668,7 @@
     </div>
     <div class="deck-grid">
       <div class="deck-card reveal">
-        <div class="deck-preview"><img src="images/heal_presentation_1.jpg" alt="Here to Heal full presentation preview"></div>
+        <div class="deck-preview"><img src="images/heal_presentation_1.jpg" alt="Here to Heal full presentation preview" loading="lazy" decoding="async"></div>
         <div class="deck-caption">
           <h3>Here to Heal</h3>
           <span>Full Concept &amp; Identity Deck</span>
@@ -1655,8 +1695,8 @@
       <div class="manip-item reveal">
         <div class="manip-stage zoomable" data-stage>
           <span class="stage-label" data-stage-label>FINAL</span>
-          <img class="final" src="images/p10.jpg" alt="Juhayna Mix Berry composite — final">
-          <img class="concept" src="images/p09.jpg" alt="Juhayna Mix Berry composite — concept">
+          <img class="final" src="images/p10.jpg" alt="Juhayna Mix Berry composite — final" loading="lazy" decoding="async">
+          <img class="concept" src="images/p09.jpg" alt="Juhayna Mix Berry composite — concept" loading="lazy" decoding="async">
           <div class="zoom-hint"><span>⤢</span></div>
         </div>
         <div class="manip-caption">
@@ -1668,8 +1708,8 @@
       <div class="manip-item reveal">
         <div class="manip-stage zoomable" data-stage>
           <span class="stage-label" data-stage-label>FINAL</span>
-          <img class="final" src="images/p12.jpg" alt="Abandoned house composite — final">
-          <img class="concept" src="images/p11.jpg" alt="Abandoned house composite — concept">
+          <img class="final" src="images/p12.jpg" alt="Abandoned house composite — final" loading="lazy" decoding="async">
+          <img class="concept" src="images/p11.jpg" alt="Abandoned house composite — concept" loading="lazy" decoding="async">
           <div class="zoom-hint"><span>⤢</span></div>
         </div>
         <div class="manip-caption">
@@ -1681,8 +1721,8 @@
       <div class="manip-item reveal">
         <div class="manip-stage zoomable" data-stage>
           <span class="stage-label" data-stage-label>FINAL</span>
-          <img class="final" src="images/p14.jpg" alt="Fantasy duel composite — final">
-          <img class="concept" src="images/p13.jpg" alt="Fantasy duel composite — concept">
+          <img class="final" src="images/p14.jpg" alt="Fantasy duel composite — final" loading="lazy" decoding="async">
+          <img class="concept" src="images/p13.jpg" alt="Fantasy duel composite — concept" loading="lazy" decoding="async">
           <div class="zoom-hint"><span>⤢</span></div>
         </div>
         <div class="manip-caption">
@@ -1727,19 +1767,19 @@
 
     <div class="ba-grid">
       <figure class="ba-card reveal zoomable">
-        <img src="images/p16.jpg" alt="dr.mai_alhakim before and after"><div class="zoom-hint"><span>⤢</span></div>
+        <img src="images/p16.jpg" alt="dr.mai_alhakim before and after" loading="lazy" decoding="async"><div class="zoom-hint"><span>⤢</span></div>
         <figcaption><span class="handle">dr.mai_alhakim</span><span class="tag">Medical / Aesthetics</span><a class="behance-link magnetic" href="https://www.behance.net/seifahmed98" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 5h9M2 12h7.5a3 3 0 0 1 0 6H2V5h6a3 3 0 0 1 0 6"/><path d="M14 15c1 2 5 2 6 0M14 12c0-2 1.5-3.5 3.5-3.5S21 10 21 12h-7Z"/></svg><span>Behance</span></a></figcaption>
       </figure>
       <figure class="ba-card reveal reveal-delay-1 zoomable">
-        <img src="images/p17.jpg" alt="drsalmabargawi before and after"><div class="zoom-hint"><span>⤢</span></div>
+        <img src="images/p17.jpg" alt="drsalmabargawi before and after" loading="lazy" decoding="async"><div class="zoom-hint"><span>⤢</span></div>
         <figcaption><span class="handle">drsalmabargawi</span><span class="tag">Medical / Aesthetics</span><a class="behance-link magnetic" href="https://www.behance.net/seifahmed98" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 5h9M2 12h7.5a3 3 0 0 1 0 6H2V5h6a3 3 0 0 1 0 6"/><path d="M14 15c1 2 5 2 6 0M14 12c0-2 1.5-3.5 3.5-3.5S21 10 21 12h-7Z"/></svg><span>Behance</span></a></figcaption>
       </figure>
       <figure class="ba-card reveal zoomable">
-        <img src="images/p18.jpg" alt="marsaalamdentalclinic before and after"><div class="zoom-hint"><span>⤢</span></div>
+        <img src="images/p18.jpg" alt="marsaalamdentalclinic before and after" loading="lazy" decoding="async"><div class="zoom-hint"><span>⤢</span></div>
         <figcaption><span class="handle">marsaalamdentalclinic</span><span class="tag">Dental Clinic</span><a class="behance-link magnetic" href="https://www.behance.net/seifahmed98" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 5h9M2 12h7.5a3 3 0 0 1 0 6H2V5h6a3 3 0 0 1 0 6"/><path d="M14 15c1 2 5 2 6 0M14 12c0-2 1.5-3.5 3.5-3.5S21 10 21 12h-7Z"/></svg><span>Behance</span></a></figcaption>
       </figure>
       <figure class="ba-card reveal reveal-delay-1 zoomable">
-        <img src="images/p19.jpg" alt="waieldaghistani before and after"><div class="zoom-hint"><span>⤢</span></div>
+        <img src="images/p19.jpg" alt="waieldaghistani before and after" loading="lazy" decoding="async"><div class="zoom-hint"><span>⤢</span></div>
         <figcaption><span class="handle">waieldaghistani</span><span class="tag">Medical Clinic</span><a class="behance-link magnetic" href="https://www.behance.net/seifahmed98" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 5h9M2 12h7.5a3 3 0 0 1 0 6H2V5h6a3 3 0 0 1 0 6"/><path d="M14 15c1 2 5 2 6 0M14 12c0-2 1.5-3.5 3.5-3.5S21 10 21 12h-7Z"/></svg><span>Behance</span></a></figcaption>
       </figure>
     </div>
@@ -1747,7 +1787,7 @@
 </section>
 
 <section class="statement">
-  <img src="images/p20-statue.jpg" alt="Design philosophy statement">
+  <img src="images/p20-statue.jpg" alt="Design philosophy statement" loading="lazy" decoding="async">
   <blockquote class="reveal">
     The common issue across all previous accounts was the lack of a clear and consistent brand identity.
     <b>Our approach was to build a distinctive identity from the ground up</b>, supported by a strong visual direction,
@@ -1773,63 +1813,11 @@
       <span class="kicker">Social Media Designs</span>
       <h2>Made To Stop The Scroll.</h2>
     </div>
-        <div class="sd-grid">
-      <div class="sd-item sd-wide reveal zoomable"><img src="images/reel/sm-16.jpg" alt="Asool real estate campaign - wide banner" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-20.jpg" alt="Dolchi dessert campaign" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-17.jpg" alt="Asool real estate campaign poster" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-24.jpg" alt="Flowers City - Blooming Love" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-18.jpg" alt="Asool real estate campaign poster" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-21.jpg" alt="Dolchi - Quiet Indulgence" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-19.jpg" alt="Asool real estate campaign poster" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-22.jpg" alt="Dolchi - Crafted by Hand" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-23.jpg" alt="Dolchi - Pure Decadence" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-25.jpg" alt="Flowers City - El Expreso Life" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-26.jpg" alt="Bro Media - We shoot with a concept" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-27.jpg" alt="Bro Media - Why choose Bro Media" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-28.jpg" alt="Bro Media - Video builds trust" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-29.jpg" alt="Bro Media - Tease before you open" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-30.jpg" alt="Bro Media - First 3 seconds" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-31.jpg" alt="OHPAIR fashion social post 1" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-32.jpg" alt="OHPAIR fashion social post 2" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-33.jpg" alt="OHPAIR fashion social post 3" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-34.jpg" alt="OHPAIR fashion social post 4" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-35.jpg" alt="OHPAIR fashion social post 5" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-36.jpg" alt="OHPAIR fashion social post 6" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-37.jpg" alt="OHPAIR fashion social post 7" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-38.jpg" alt="Fashion and accessories social post 1" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-39.jpg" alt="Fashion and accessories social post 2" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-40.jpg" alt="Fashion and accessories social post 3" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-41.jpg" alt="Fashion and accessories social post 4" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-42.jpg" alt="Fashion and accessories social post 5" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-43.jpg" alt="Fashion and accessories social post 6" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-44.jpg" alt="Fashion and accessories social post 7" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-45.jpg" alt="Fashion and accessories social post 8" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-46.jpg" alt="Fashion and accessories social post 9" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-47.jpg" alt="Fashion and accessories social post 10" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-48.jpg" alt="Fashion and accessories social post 11" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-49.jpg" alt="Fashion and accessories social post 12" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-50.jpg" alt="Fashion and accessories social post 13" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-51.jpg" alt="Fashion and accessories social post 14" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-52.jpg" alt="Fashion and accessories social post 15" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-53.jpg" alt="Fashion and accessories social post 16" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-54.jpg" alt="Fashion and accessories social post 17" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-55.jpg" alt="Fashion and accessories social post 18" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-01.jpg" alt="Social media design 1" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-10.jpg" alt="Social media design 3" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-11.jpg" alt="Social media design 4" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-1"><img src="images/reel/sm-12.jpg" alt="Social media design 5" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-2"><img src="images/reel/sm-13.jpg" alt="Social media design 6" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable reveal-delay-3"><img src="images/reel/sm-14.jpg" alt="Social media design 7" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-15.jpg" alt="Social media design 8" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-56.jpg" alt="Medical tourism social post 1" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-57.jpg" alt="Medical tourism social post 2" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-58.jpg" alt="Medical tourism social post 3" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-59.jpg" alt="Al Hassan Auto Mercedes social post 1" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-60.jpg" alt="Al Hassan Auto Mercedes social post 2" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-      <div class="sd-item reveal zoomable"><img src="images/reel/sm-61.jpg" alt="Al Hassan Auto Mercedes social post 3" loading="lazy"><div class="zoom-hint"><span>⤢</span></div></div>
-    
+        <div class="ring-wrap">
+        <canvas id="ringCanvas"></canvas>
+        <div class="ring-hint">Drag or scroll to turn &middot; Drag up or down to tilt</div>
+      </div>
     </div>
-  </div>
 </section>
 
 <section id="photography">
@@ -1924,7 +1912,7 @@
 
 <footer id="contact">
   <div class="container">
-    <img class="mark reveal" src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='30%2027%20533%20500'%3E%3Cpath%20fill='%23ffffff'%20d='M%20421.19%20301.92%20C%20374.13%20306.82%20338.65%20326.38%20357.46%20370.78%20L%20387.68%20442.14%20C%20410.24%20495.41%20382.15%20521.35%20374.93%20509.74%20L%20320.70%20422.47%20C%20285.46%20365.77%20251.50%20359.30%20204.70%20390.53%20L%20145.53%20430.04%20C%20121.44%20446.11%20115.63%20429.57%20136.13%20399.69%20L%20171.04%20348.84%20C%20194.01%20315.36%20174.31%20295.67%20137.51%20279.95%20L%2096.89%20262.59%20C%2072.52%20252.18%2038.78%20217.46%2052.84%20207.70%20C%2066.62%20198.12%20144.06%20231.05%20210.53%20240.79%20C%20236.31%20244.57%20262.30%20238.40%20239.44%20189.98%20L%20221.20%20151.34%20C%20202.27%20111.26%20340.36%2035.21%20328.61%2060.75%20L%20322.56%2073.90%20C%20311.68%2097.54%20302.09%20120.88%20296.32%20146.39%20L%20282.86%20205.90%20C%20272.92%20249.82%20249.94%20272.51%20192.30%20280.95%20L%20216.94%20288.52%20C%20244.83%20297.10%20276.57%20321.82%20291.94%20345.31%20L%20331.62%20406.00%20L%20321.94%20367.13%20C%20308.62%20313.69%20333.21%20289.56%20372.70%20281.64%20L%20395.69%20277.03%20C%20313.78%20271.42%20263.13%20235.03%20316.73%20114.67%20L%20319.96%20174.44%20C%20322.93%20229.47%20360.75%20257.86%20427.29%20242.40%20L%20503.39%20224.73%20L%20538.30%20218.46%20C%20546.25%20217.04%20552.76%20221.93%20547.37%20227.86%20L%20508.00%20271.18%20L%20495.33%20283.60%20C%20487.66%20291.11%20477.88%20296.03%20467.05%20297.16%20L%20421.19%20301.92%20Z'/%3E%3C/svg%3E" alt="SEIFSIDE star mark">
+    <img class="mark reveal" src="data:image/svg+xml;utf8,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='30%2027%20533%20500'%3E%3Cpath%20fill='%23ffffff'%20d='M%20421.19%20301.92%20C%20374.13%20306.82%20338.65%20326.38%20357.46%20370.78%20L%20387.68%20442.14%20C%20410.24%20495.41%20382.15%20521.35%20374.93%20509.74%20L%20320.70%20422.47%20C%20285.46%20365.77%20251.50%20359.30%20204.70%20390.53%20L%20145.53%20430.04%20C%20121.44%20446.11%20115.63%20429.57%20136.13%20399.69%20L%20171.04%20348.84%20C%20194.01%20315.36%20174.31%20295.67%20137.51%20279.95%20L%2096.89%20262.59%20C%2072.52%20252.18%2038.78%20217.46%2052.84%20207.70%20C%2066.62%20198.12%20144.06%20231.05%20210.53%20240.79%20C%20236.31%20244.57%20262.30%20238.40%20239.44%20189.98%20L%20221.20%20151.34%20C%20202.27%20111.26%20340.36%2035.21%20328.61%2060.75%20L%20322.56%2073.90%20C%20311.68%2097.54%20302.09%20120.88%20296.32%20146.39%20L%20282.86%20205.90%20C%20272.92%20249.82%20249.94%20272.51%20192.30%20280.95%20L%20216.94%20288.52%20C%20244.83%20297.10%20276.57%20321.82%20291.94%20345.31%20L%20331.62%20406.00%20L%20321.94%20367.13%20C%20308.62%20313.69%20333.21%20289.56%20372.70%20281.64%20L%20395.69%20277.03%20C%20313.78%20271.42%20263.13%20235.03%20316.73%20114.67%20L%20319.96%20174.44%20C%20322.93%20229.47%20360.75%20257.86%20427.29%20242.40%20L%20503.39%20224.73%20L%20538.30%20218.46%20C%20546.25%20217.04%20552.76%20221.93%20547.37%20227.86%20L%20508.00%20271.18%20L%20495.33%20283.60%20C%20487.66%20291.11%20477.88%20296.03%20467.05%20297.16%20L%20421.19%20301.92%20Z'/%3E%3C/svg%3E" alt="SEIFSIDE star mark" loading="lazy" decoding="async">
     <h2 class="reveal">Have an Idea?</h2>
     <span class="gold-line reveal">Let's Make It Worth Remembering.</span>
     <div class="hero-status reveal" style="margin-bottom:40px;"><span class="dot"></span>Available for Full-time · Freelance · Remote Opportunities</div>
@@ -2642,6 +2630,85 @@
   window.__fireMeteor=fire;
 })();
 </script>
+
+
+
+<script>
+(function(){
+  var sec=document.getElementById('about');
+  var svg=sec&&sec.querySelector('.about-star');
+  if(!svg) return;
+  var line=svg.querySelector('.as-line'), fill=svg.querySelector('.as-fill');
+  function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+  function smooth(a,b,x){var t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);}
+  function tick(){
+    var r=sec.getBoundingClientRect(), vh=window.innerHeight||900;
+    var p=smooth(0.15,0.85, clamp((vh*0.95-r.top)/(vh*0.95),0,1));
+    line.style.strokeDashoffset=(1-p).toFixed(4);
+    fill.style.opacity=(smooth(0.72,1,p)).toFixed(3);
+    line.style.opacity=(1-smooth(0.82,1,p)*0.9).toFixed(3);
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+
+
+<script id="ringData" type="application/json">["images/reel/sm-16.jpg", "images/reel/sm-20.jpg", "images/reel/sm-17.jpg", "images/reel/sm-24.jpg", "images/reel/sm-18.jpg", "images/reel/sm-21.jpg", "images/reel/sm-19.jpg", "images/reel/sm-22.jpg", "images/reel/sm-23.jpg", "images/reel/sm-25.jpg", "images/reel/sm-26.jpg", "images/reel/sm-27.jpg", "images/reel/sm-28.jpg", "images/reel/sm-29.jpg", "images/reel/sm-30.jpg", "images/reel/sm-31.jpg", "images/reel/sm-32.jpg", "images/reel/sm-33.jpg", "images/reel/sm-34.jpg", "images/reel/sm-35.jpg", "images/reel/sm-36.jpg", "images/reel/sm-37.jpg", "images/reel/sm-38.jpg", "images/reel/sm-39.jpg", "images/reel/sm-40.jpg", "images/reel/sm-41.jpg", "images/reel/sm-42.jpg", "images/reel/sm-43.jpg", "images/reel/sm-44.jpg", "images/reel/sm-45.jpg", "images/reel/sm-46.jpg", "images/reel/sm-47.jpg", "images/reel/sm-48.jpg", "images/reel/sm-49.jpg", "images/reel/sm-50.jpg", "images/reel/sm-51.jpg", "images/reel/sm-52.jpg", "images/reel/sm-53.jpg", "images/reel/sm-54.jpg", "images/reel/sm-55.jpg", "images/reel/sm-01.jpg", "images/reel/sm-10.jpg", "images/reel/sm-11.jpg", "images/reel/sm-12.jpg", "images/reel/sm-13.jpg", "images/reel/sm-14.jpg", "images/reel/sm-15.jpg", "images/reel/sm-56.jpg", "images/reel/sm-57.jpg", "images/reel/sm-58.jpg", "images/reel/sm-59.jpg", "images/reel/sm-60.jpg", "images/reel/sm-61.jpg"]</script>
+
+<script>
+window.__ring={n:0,drawn:0,err:null};
+(function(){
+  try{
+    var cv=document.getElementById('ringCanvas'); if(!cv){window.__ring.err='no canvas';return;}
+    var ctx=cv.getContext('2d');
+    var srcs=JSON.parse(document.getElementById('ringData').textContent);
+    var prints=[];
+    srcs.forEach(function(src,i){var im=new Image(); im.onload=function(){window.__ring.n++;}; im.onerror=function(){window.__ring.err='fail '+src;}; im.src=src; prints.push(im);});
+    var N=prints.length, rot=0, vel=0, tilt=0.18, tiltTarget=0.18, dragging=false, lastX=0, lastY=0, W=1,H=1,DPR=1;
+    function size(){var r=cv.getBoundingClientRect(); DPR=Math.min(window.devicePixelRatio||1,2); W=r.width||1200; H=r.height||600; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); ctx.setTransform(DPR,0,0,DPR,0,0);}
+    size(); window.addEventListener('resize',size);
+    cv.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;lastY=e.clientY;try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+    cv.addEventListener('pointermove',function(e){ if(!dragging) return; var dx=e.clientX-lastX,dy=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY; rot+=dx*0.006; vel=dx*0.006; tiltTarget=Math.max(0,Math.min(1,tiltTarget+dy*0.004)); });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(t){cv.addEventListener(t,function(){dragging=false;});});
+    cv.addEventListener('wheel',function(e){e.preventDefault(); vel+=e.deltaY*0.0012;},{passive:false});
+    function frame(){
+      rot+=vel; vel*=0.94; tilt+=(tiltTarget-tilt)*0.08;
+      var speed=Math.min(1,Math.abs(vel)*26);
+      ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+      ctx.fillStyle='rgba(7,10,22,'+(0.32-0.16*speed).toFixed(3)+')';
+      ctx.fillRect(0,0,W,H);
+      var R=Math.min(W*0.62,H*1.6), f=900, camZ=R+520, T=tilt*(Math.PI/2-0.10);
+      var cx=W/2, cy=H*0.46, bw=Math.min(300,Math.max(150,W*0.16)), list=[];
+      for(var i=0;i<N;i++){
+        var a=rot+i*2*Math.PI/N, x0=R*Math.sin(a), z0=R*Math.cos(a);
+        list.push({i:i,x:x0,y:-z0*Math.sin(T),z:z0*Math.cos(T)});
+      }
+      list.sort(function(p,q){return q.z-p.z;});
+      var drawn=0;
+      for(var k=0;k<list.length;k++){
+        var p=list[k], im=prints[p.i];
+        if(!im||!im.complete||!im.naturalWidth) continue;
+        var d=camZ+p.z; if(d<120) continue;
+        var sc=f/d, w=bw*sc, h=w*(im.naturalHeight/im.naturalWidth);
+        var depth=(R-p.z)/(2*R); depth=Math.max(0,Math.min(1,depth));
+        ctx.globalAlpha=0.08+0.92*Math.pow(depth,1.4);
+        ctx.drawImage(im, cx+p.x*sc-w/2, cy+p.y*sc, w, h);
+        drawn++;
+      }
+      window.__ring.drawn=drawn;
+      if(speed>0.02){
+        ctx.globalCompositeOperation='lighter';
+        var g=ctx.createLinearGradient(0,cy-14,0,cy+14);
+        g.addColorStop(0,'rgba(240,168,63,0)'); g.addColorStop(0.5,'rgba(240,168,63,'+(0.22*speed).toFixed(3)+')'); g.addColorStop(1,'rgba(240,168,63,0)');
+        ctx.fillStyle=g; ctx.fillRect(0,cy-14,W,28);
+        ctx.globalCompositeOperation='source-over';
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }catch(err){ window.__ring.err=String(err); }
+})();
+</script>
 </body>
 </html>
-
