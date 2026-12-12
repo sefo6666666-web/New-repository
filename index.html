@@ -3364,7 +3364,7 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
       pos += dir*speed*dt;
       if(pos<=-copyW) pos+=copyW;
       if(pos>0) pos-=copyW;
-      tr.style.transform='translateX('+pos.toFixed(2)+'px)';
+      tr.style.setProperty('transform','translateX('+pos.toFixed(2)+'px)','important');
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
