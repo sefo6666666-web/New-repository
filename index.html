@@ -2939,6 +2939,62 @@ window.addEventListener('scroll',u,{passive:true});window.addEventListener('resi
 @media (max-width:760px){#photography .deck-wrap.has-warp{height:clamp(300px,52vh,460px)!important}}
 </style>
 
+<style id="phone-pass">
+@media (max-width:760px){
+  /* 1. case-study card: no reserved band, full width, card first */
+  .case-study-note{min-height:0!important;display:block!important;padding:clamp(30px,5vh,52px) 0 clamp(26px,4vh,44px)!important}
+  .case-study-inner{grid-template-columns:1fr!important;gap:16px!important;padding:24px 20px!important;align-items:start!important}
+  .case-study-inner h2{font-size:34px!important;margin:0 0 10px!important}
+  .case-study-inner p{font-size:18px!important}
+  .case-study-inner .btn-ghost{justify-self:start}
+
+  /* 1b. presentations: no reserved band, carousel full width, counter + thumbnails under it */
+  #presentations{min-height:0!important;padding-bottom:clamp(40px,6vh,70px)!important}
+  #presentations .pres-wrap{padding:0 14px!important;margin-top:14px!important}
+  #presentations .pres-deck{height:calc(min(78vw,640px)*0.625 + 12px)!important}
+  #presentations .pres-card{width:min(78vw,640px)!important}
+  #presentations .pres-foot{margin-top:14px!important}
+  #presentations .pres-strip{margin-top:12px!important}
+  #presentations .pres-open{margin-top:14px!important}
+
+  /* 2. about: full width copy, lettering full bleed above it */
+  #about{display:block!important;min-height:0!important;padding:64px 0 46px!important}
+  #about .container{padding:0 22px!important}
+  #about .about-copy{max-width:100%!important;width:100%!important;margin:0!important;padding:0!important}
+  #about .about-copy h2{font-size:32px!important}
+  #about .about-copy p{font-size:18px!important}
+  .me32{min-height:0!important;padding:0 0 40px!important}
+  .me32-word{height:auto!important;margin:0!important;justify-content:center!important;overflow:hidden!important;width:100%!important}
+  .me32-word img{width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain!important}
+  .me32-copy{padding:22px 22px 0!important;margin-top:0!important}
+
+  /* 3. visual direction: one mockup per row, full width */
+  #direction .ba-grid{grid-template-columns:1fr!important;gap:28px!important}
+  #direction .ba-card{width:100%!important}
+  #direction .ba-card img{width:100%!important;height:auto!important;display:block}
+
+  /* 4. photography: normal section spacing between heading and the row */
+  #photography .eyebrow-title p{margin-bottom:0!important}
+  #photography .ph-label{margin:12px 0 6px!important}
+  #photography .deck-wrap{margin-top:0!important}
+
+  /* the two rows on a phone */
+  #social-designs,#photography{min-height:0!important}
+  /* about: the statue section's copy was stuck in a 2-column grid at every width */
+  #about-figure .about-grid{grid-template-columns:1fr!important;gap:28px!important}
+  #about-figure .about-copy{max-width:100%!important;width:100%!important;margin:0!important;padding:0!important}
+  #about-figure .about-copy p,#about-figure .about-copy .lede{max-width:100%!important;width:100%!important}
+  #about-figure .about-portrait{min-height:320px!important}
+  #about-figure .about-portrait img{width:72%!important}
+  #about .about-copy p,#about .about-copy .lede{max-width:100%!important}
+  /* PORTFOLIO band: full width, capped at 55% of the viewport */
+  .me32-word{height:auto!important;max-height:55vh!important;overflow:hidden!important}
+  .me32-word img{height:55vh!important;width:auto!important;max-width:100%!important;object-fit:contain!important}
+
+  #direction .ba-card{margin:0!important;width:100%!important;max-width:100%!important}
+  #social-designs .deck-card,#photography .deck-card{width:clamp(150px,46vw,230px)}
+}
+</style>
 <svg id="phWaveSvg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
 <filter id="phWave" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
   <feTurbulence type="fractalNoise" baseFrequency="0.006 0.014" numOctaves="2" seed="7" result="turb">
