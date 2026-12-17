@@ -421,11 +421,11 @@
     border:1px solid var(--gold-soft); background:transparent; padding:10px 20px; border-radius:30px;
     cursor:pointer; transition: background .3s ease, color .3s ease;
   }#realsite .manip-toggle:hover{ background:var(--gold); color:#1a1204; }#realsite .manip-stage.manip-wide{ aspect-ratio:16 / 9; }#realsite .manip-stage.manip-wide img.concept{ object-fit:contain; background:var(--panel); }#realsite .manip-stage video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }#realsite .stage-label{
-    position:absolute; top:18px; left:18px; z-index:3;
-    font-family:'Space Grotesk', sans-serif; font-size:10.5px; letter-spacing:0.18em; color:#fff;
-    background:rgba(6,9,20,0.55); padding:7px 14px; backdrop-filter:blur(6px);
-    border:1px solid var(--line);
-  }#realsite /* ---------- Before/after grid ---------- */
+    display:inline-flex; align-items:center; gap:9px; justify-self:start;
+    position:static; z-index:auto; margin:2px 0 10px;
+    font-family:'Space Grotesk', sans-serif; font-size:10.5px; letter-spacing:0.18em;
+    color:var(--gold-soft); background:none; border:0; padding:0; backdrop-filter:none;
+  }#realsite .stage-label::before{ content:""; width:16px; height:1px; background:var(--gold); opacity:.55; }#realsite /* ---------- Before/after grid ---------- */
   .ba-grid{ display:grid; grid-template-columns:1fr 1fr; gap:44px; }#realsite .ba-card{ border:1px solid var(--line); overflow:hidden; box-shadow:var(--shadow); position:relative; }#realsite .ba-card figcaption{
     padding:16px 20px; display:flex; justify-content:space-between; align-items:center;
     border-top:1px solid var(--line); background:var(--panel);
@@ -1179,8 +1179,8 @@ h2.split-lines > span > span{display:block}
 
     <div class="manip-grid">
       <div class="manip-item reveal">
-        <div class="manip-stage zoomable" data-stage>
-          <span class="stage-label" data-stage-label>FINAL</span>
+        <span class="stage-label" data-stage-label>FINAL</span>
+          <div class="manip-stage zoomable" data-stage>
           <img class="final" src="images/v18/031-66b211ae.webp" alt="Juhayna Mix Berry composite — final" loading="lazy" decoding="async">
           <img class="concept" src="images/v18/032-714197a7.webp" alt="Juhayna Mix Berry composite — concept" loading="lazy" decoding="async">
           <div class="zoom-hint"><span>⤢</span></div>
@@ -1192,8 +1192,8 @@ h2.split-lines > span > span{display:block}
       </div>
 
       <div class="manip-item reveal">
-        <div class="manip-stage zoomable" data-stage>
-          <span class="stage-label" data-stage-label>FINAL</span>
+        <span class="stage-label" data-stage-label>FINAL</span>
+          <div class="manip-stage zoomable" data-stage>
           <img class="final" src="images/v18/033-0e228820.webp" alt="Abandoned house composite — final" loading="lazy" decoding="async">
           <img class="concept" src="images/v18/034-c3fbf84c.webp" alt="Abandoned house composite — concept" loading="lazy" decoding="async">
           <div class="zoom-hint"><span>⤢</span></div>
@@ -1205,8 +1205,8 @@ h2.split-lines > span > span{display:block}
       </div>
 
       <div class="manip-item reveal">
-        <div class="manip-stage zoomable" data-stage>
-          <span class="stage-label" data-stage-label>FINAL</span>
+        <span class="stage-label" data-stage-label>FINAL</span>
+          <div class="manip-stage zoomable" data-stage>
           <img class="final" src="images/v18/035-2d56fb49.webp" alt="Fantasy duel composite — final" loading="lazy" decoding="async">
           <img class="concept" src="images/v18/036-2202cf7d.webp" alt="Fantasy duel composite — concept" loading="lazy" decoding="async">
           <div class="zoom-hint"><span>⤢</span></div>
@@ -1218,8 +1218,8 @@ h2.split-lines > span > span{display:block}
       </div>
 
       <div class="manip-item reveal">
-        <div class="manip-stage manip-wide zoomable" data-stage>
-          <span class="stage-label" data-stage-label>FINAL</span>
+        <span class="stage-label" data-stage-label>FINAL</span>
+          <div class="manip-stage manip-wide zoomable" data-stage>
           <img class="final" src="images/v18/037-df37eaca.webp" alt="Saudi National Day composite — final" loading="lazy">
           <img class="concept" src="images/v18/038-44c72509.webp" alt="Saudi National Day composite — concept" loading="lazy">
           <div class="zoom-hint"><span>⤢</span></div>
@@ -1231,8 +1231,8 @@ h2.split-lines > span > span{display:block}
       </div>
 
       <div class="manip-item reveal">
-        <div class="manip-stage manip-wide">
-          <span class="stage-label">MOTION</span>
+        <span class="stage-label">MOTION</span>
+          <div class="manip-stage manip-wide">
           <video src="images/v18/039-1be78518.mp4" poster="images/v18/040-0b56cd1c.webp" autoplay muted loop playsinline preload="metadata"></video>
         </div>
         <div class="manip-caption">
@@ -1844,7 +1844,7 @@ h2.split-lines > span > span{display:block}
   document.querySelectorAll('[data-toggle]').forEach(btn => {
     btn.addEventListener('click', () => {
       const stage = btn.closest('.manip-item').querySelector('[data-stage]');
-      const label = stage.querySelector('[data-stage-label]');
+      const label = btn.closest('.manip-item').querySelector('[data-stage-label]');
       const showingConcept = stage.classList.toggle('show-concept');
       if(showingConcept){
         label.textContent = 'CONCEPT';
