@@ -1546,7 +1546,7 @@ h2.split-lines > span > span{display:block}
   (function(){
     const decks = {
       redmed: ['images/v18/027-34408bdd.webp', 'images/v18/098-6bc9a2f4.webp', 'images/v18/099-a60b9e7b.webp', 'images/v18/100-58c40171.webp', 'images/v18/101-5bfb585c.webp', 'images/v18/102-5e8fbb01.webp', 'images/v18/103-6902db32.webp', 'images/v18/104-bbe465ba.webp', 'images/v18/105-00175433.webp', 'images/v18/106-c0f088b4.webp', 'images/v18/107-cb193bce.webp', 'images/v18/108-e3c6f8c1.webp'],
-      heal: ['images/v18/109-20068a12.webp', 'images/v18/110-8d06a89e.webp'],
+      heal: ['images/v18/149-0f71a657.webp', 'images/v18/150-98088ec6.webp'],
       osoul: ['images/v18/029-95e68c1a.webp', 'images/v18/111-8a7f758c.webp', 'images/v18/112-6dfa852f.webp', 'images/v18/113-a6055c80.webp', 'images/v18/114-1846412c.webp', 'images/v18/115-01fdfee4.webp', 'images/v18/116-bc449f78.webp', 'images/v18/117-ece3c52b.webp', 'images/v18/118-8785bdf6.webp', 'images/v18/119-450a02c1.webp', 'images/v18/120-55404626.webp', 'images/v18/121-646ccf26.webp', 'images/v18/122-1c8f3390.webp', 'images/v18/123-4128f613.webp', 'images/v18/124-44e7defc.webp', 'images/v18/125-e1ab9d40.webp', 'images/v18/126-9c250346.webp', 'images/v18/127-80c99829.webp', 'images/v18/128-c8ad0ec8.webp', 'images/v18/129-9a86510d.webp', 'images/v18/130-9021e3d2.webp'],
       elh: ['images/v18/030-9dd0b110.webp', 'images/v18/141-df45862c.webp', 'images/v18/142-f5e2a8b8.webp', 'images/v18/143-2e368936.webp', 'images/v18/144-5e15cd56.webp', 'images/v18/145-a017005a.webp', 'images/v18/146-56d1b987.webp', 'images/v18/147-1db60f94.webp', 'images/v18/148-386c729c.webp']
     };
@@ -1557,7 +1557,6 @@ h2.split-lines > span > span{display:block}
 
     function openDeck(key){
       scroll.innerHTML = '';
-      scroll.classList.toggle('stitched', key === 'heal');
       (decks[key] || []).forEach(src => {
         const img = document.createElement('img');
         img.src = src;
