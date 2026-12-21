@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SEIFSIDE — Art &amp; Creative Director</title>
-<meta name="description" content="Seif Ahmed — Art &amp; Creative Director shaping brand identities, creative campaigns and visual systems through strategy-led design." />
+<title>SEIFSIDE — Senior Graphic Designer / Art Director</title>
+<meta name="description" content="Seif Ahmed — Senior Graphic Designer / Art Director shaping brand identities, creative campaigns and visual systems through strategy-led design." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="images/v18/002-a096612a.webp" fetchpriority="high">
@@ -889,6 +889,32 @@ h2.split-lines > span > span{display:block}
   #social-designs .sp-item::after{bottom:-11px}
 }
 </style>
+
+<style id="about-v21">
+/* v21 - About: new portrait as the figure, the site's own SEIFSIDE star behind it */
+#realsite #about{ display:grid; grid-template-columns:minmax(0,40%) minmax(0,1fr); align-items:center; column-gap:clamp(24px,4vw,72px);
+  padding-left:0; padding-right:clamp(20px,4vw,64px); }
+#realsite #about .about-plate{ position:absolute; left:0; top:0; bottom:0; width:40%; height:auto; z-index:1;
+  -webkit-mask-image:linear-gradient(90deg, #000 0%, #000 58%, rgba(0,0,0,0) 100%), linear-gradient(180deg, rgba(0,0,0,0) 0%, #000 7%, #000 90%, rgba(0,0,0,0) 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg, #000 0%, #000 58%, rgba(0,0,0,0) 100%), linear-gradient(180deg, rgba(0,0,0,0) 0%, #000 7%, #000 90%, rgba(0,0,0,0) 100%);
+  mask-composite:intersect; }
+#realsite #about .about-plate img{ width:100%; height:100%; object-fit:cover; object-position:50% 16%; opacity:1; filter:none; }
+#realsite #about .about-star{ position:absolute; left:21%; top:50%; transform:translate(-50%,-50%);
+  width:min(54%,780px); height:auto; z-index:0; pointer-events:none; opacity:1;
+  filter:drop-shadow(0 0 34px rgba(240,168,63,.30)); }
+#realsite #about .about-star .as-line{ stroke:rgba(240,168,63,.95); stroke-width:2.6; }
+#realsite #about .about-star .as-fill{ fill:rgba(240,168,63,.26); }
+#realsite #about::after{ z-index:3;
+  background:linear-gradient(90deg, rgba(6,9,18,.55) 0%, rgba(6,9,18,.28) 32%, rgba(6,9,18,0) 58%); }
+#realsite #about .container{ grid-column:2; position:relative; z-index:4; }
+@media (max-width:900px){
+  #realsite #about{ display:block; padding-left:0; padding-right:0; }
+  #realsite #about .about-plate{ width:100%; opacity:.30; }
+  #realsite #about .about-plate img{ object-position:50% 12%; }
+  #realsite #about .about-star{ left:50%; width:min(96%,520px); opacity:.35; }
+}
+</style>
 </head>
 <body class="is-loading"><script id="missing-node-shim">
 (function(){
@@ -965,11 +991,11 @@ h2.split-lines > span > span{display:block}
 <main>
   <section class="hero">
     <div class="wrap">
-      <div class="kicker">SEIFSIDE — ART &amp; CREATIVE DIRECTOR</div>
+      <div class="kicker">SEIFSIDE — SENIOR GRAPHIC DESIGNER / ART DIRECTOR</div>
       <h1>I shape brands<br>people <b>remember.</b></h1>
       <p class="lede fade">I lead creative direction across brand identities and campaigns — turning business objectives into clear concepts, distinctive visual systems and consistent execution.</p>
       <div class="meta fade">
-        <div><b>4+</b>Years of experience</div>
+        <div><b>5+</b>Years of experience</div>
       </div>
     </div>
 <img class="hero-statue" fetchpriority="high" alt="" aria-hidden="true" src="images/v18/002-a096612a.webp">
@@ -990,12 +1016,12 @@ h2.split-lines > span > span{display:block}
         <div class="kicker">01 — The Approach</div>
         <h2 class="split-lines"><span>Strategy</span><span>before <em>styling.</em></span></h2>
         <div class="facts fade">
-          <div><b>4+</b><span>Years of experience</span></div>
+          <div><b>5+</b><span>Years of experience</span></div>
         </div>
       </div>
       <div>
         <p class="lede fade">I start by understanding the brief, the audience and the business objective. Then I find the central idea and establish a visual direction that gives the work a clear point of view.</p>
-        <p class="lede fade" style="margin-top:22px;color:rgba(244,239,230,.5)">The process moves from concept to system to execution — keeping every decision purposeful and every touchpoint connected.</p>
+        <p class="lede fade" style="margin-top:22px;color:rgba(244,239,230,.5)">Strategy first, then concept, then a system that holds across every touchpoint.</p>
       </div>
     </div>
   </section>
@@ -1007,26 +1033,26 @@ h2.split-lines > span > span{display:block}
 <div class="me32-copy reveal">
     <span class="me32-k">Creative Profile</span>
     <h2>Seif Ahmed</h2>
-    <ul class="me32-titles"><li>Art &amp; Creative Director</li><li>Brand Strategy</li><li>Visual Storytelling</li></ul>
-    <div class="me32-facts"><div><b>4+</b><span>Years of Experience</span></div></div>
+    <ul class="me32-titles"><li>Senior Graphic Designer / Art Director</li><li>Brand Strategy</li><li>Visual Storytelling</li></ul>
+    <div class="me32-facts"><div><b>5+</b><span>Years of Experience</span></div></div>
   </div>
 </section>
 
 
 <section id="about">
-  <div class="about-plate" aria-hidden="true"><img src="images/v18/004-a8a3c9f0.webp" alt="" loading="eager"></div>
+  <div class="about-plate" aria-hidden="true"><img src="images/v21/about-portrait.jpg" alt="" loading="eager"></div>
   <svg class="about-star" viewBox="30 27 533 500" aria-hidden="true"><path class="as-line" pathLength="1" d="M 421.19 301.92 C 374.13 306.82 338.65 326.38 357.46 370.78 L 387.68 442.14 C 410.24 495.41 382.15 521.35 374.93 509.74 L 320.70 422.47 C 285.46 365.77 251.50 359.30 204.70 390.53 L 145.53 430.04 C 121.44 446.11 115.63 429.57 136.13 399.69 L 171.04 348.84 C 194.01 315.36 174.31 295.67 137.51 279.95 L 96.89 262.59 C 72.52 252.18 38.78 217.46 52.84 207.70 C 66.62 198.12 144.06 231.05 210.53 240.79 C 236.31 244.57 262.30 238.40 239.44 189.98 L 221.20 151.34 C 202.27 111.26 340.36 35.21 328.61 60.75 L 322.56 73.90 C 311.68 97.54 302.09 120.88 296.32 146.39 L 282.86 205.90 C 272.92 249.82 249.94 272.51 192.30 280.95 L 216.94 288.52 C 244.83 297.10 276.57 321.82 291.94 345.31 L 331.62 406.00 L 321.94 367.13 C 308.62 313.69 333.21 289.56 372.70 281.64 L 395.69 277.03 C 313.78 271.42 263.13 235.03 316.73 114.67 L 319.96 174.44 C 322.93 229.47 360.75 257.86 427.29 242.40 L 503.39 224.73 L 538.30 218.46 C 546.25 217.04 552.76 221.93 547.37 227.86 L 508.00 271.18 L 495.33 283.60 C 487.66 291.11 477.88 296.03 467.05 297.16 L 421.19 301.92 Z"/><path class="as-fill" d="M 421.19 301.92 C 374.13 306.82 338.65 326.38 357.46 370.78 L 387.68 442.14 C 410.24 495.41 382.15 521.35 374.93 509.74 L 320.70 422.47 C 285.46 365.77 251.50 359.30 204.70 390.53 L 145.53 430.04 C 121.44 446.11 115.63 429.57 136.13 399.69 L 171.04 348.84 C 194.01 315.36 174.31 295.67 137.51 279.95 L 96.89 262.59 C 72.52 252.18 38.78 217.46 52.84 207.70 C 66.62 198.12 144.06 231.05 210.53 240.79 C 236.31 244.57 262.30 238.40 239.44 189.98 L 221.20 151.34 C 202.27 111.26 340.36 35.21 328.61 60.75 L 322.56 73.90 C 311.68 97.54 302.09 120.88 296.32 146.39 L 282.86 205.90 C 272.92 249.82 249.94 272.51 192.30 280.95 L 216.94 288.52 C 244.83 297.10 276.57 321.82 291.94 345.31 L 331.62 406.00 L 321.94 367.13 C 308.62 313.69 333.21 289.56 372.70 281.64 L 395.69 277.03 C 313.78 271.42 263.13 235.03 316.73 114.67 L 319.96 174.44 C 322.93 229.47 360.75 257.86 427.29 242.40 L 503.39 224.73 L 538.30 218.46 C 546.25 217.04 552.76 221.93 547.37 227.86 L 508.00 271.18 L 495.33 283.60 C 487.66 291.11 477.88 296.03 467.05 297.16 L 421.19 301.92 Z"/></svg>
     <div class="container">
     <div class="about-copy reveal reveal-delay-1">
         <span class="kicker">About</span>
         <h2>Direction With A Clear Point Of View.</h2>
-        <p class="lede">I'm <b>Seif Ahmed</b>, an Art &amp; Creative Director working across brand identity, advertising, campaigns and visual communication.</p>
+        <p class="lede">Brand identity designer with 5 years across agencies and freelance work. I take briefs from strategy to concept to final execution, and led the design team at OCD Company. Strongest in Arabic and bilingual brand systems.</p>
         <p>I lead the visual development of projects from the first creative direction through to the final execution, bringing a consistent point of view to every format.</p>
         <p>My work spans brand systems, campaign visuals and digital communication — connecting ideas to the way people experience a brand.</p>
         <span class="signoff">Every pixel has a reason.</span>
         <div class="meta-row">
           <div><span>Based in</span>Shubra, Cairo, Egypt</div>
-          <div><span>Experience</span>4+ years</div>
+          <div><span>Experience</span>5+ years</div>
           <div><span>Languages</span>Arabic (Native), English (Good)</div>
         </div>
       </div>
@@ -1048,7 +1074,7 @@ h2.split-lines > span > span{display:block}
         <span class="signoff">Every pixel has a reason.</span>
         <div class="meta-row">
           <div><span>Based in</span>Shubra, Cairo, Egypt</div>
-          <div><span>Experience</span>4+ years</div>
+          <div><span>Experience</span>5+ years</div>
           <div><span>Languages</span>Arabic (Native), English (Good)</div>
         </div>
       </div>
@@ -1098,14 +1124,14 @@ h2.split-lines > span > span{display:block}
       <h2>Where I've Worked.</h2>
     </div>
     <div class="xp-list">
-      <div class="xp-item xp-now reveal"><span class="xp-years">Sep 2026 – Present</span><h3>Art &amp; Creative Director</h3><span class="xp-place">Cody</span><p>Shaping the creative direction and visual development of brand and campaign work.</p></div>
-      <div class="xp-item xp-now reveal"><span class="xp-years">Sep 2026 – Present</span><h3>Senior Graphic Designer</h3><span class="xp-place">Tee8</span><p>Developing visual concepts and design execution for client communication and campaigns.</p></div>
-      <div class="xp-item reveal"><span class="xp-years">Jan 2026 – Jul 2026</span><h3>Graphic Designer <span style="color:var(--muted); font-size:0.7em;">(Part-time)</span></h3><span class="xp-place">B Media</span><p>Created brand and social media assets for agency clients, supporting campaign communication and day-to-day brand consistency.</p></div>
-      <div class="xp-item reveal"><span class="xp-years">Jan 2026 – Mar 2026</span><h3>Graphic Designer <span style="color:var(--muted); font-size:0.7em;">(Full-time)</span></h3><span class="xp-place">Tarek Nour Communications</span><p>Designed advertising and campaign materials for print and social channels, translating briefs into clear visual communication.</p></div>
-      <div class="xp-item reveal"><span class="xp-years">Sep 2025 – Feb 2026</span><h3>Design Team Lead</h3><span class="xp-place">OCD Company</span><p>Led the design team and owned the brand's visual output end to end.</p></div>
-      <div class="xp-item reveal"><span class="xp-years">Sep 2024 – Aug 2025</span><h3>Graphic Designer</h3><span class="xp-place">Via Advertising Agency</span><p>Produced identity, layout and advertising work for agency clients across a range of visual formats.</p></div>
-      <div class="xp-item reveal"><span class="xp-years">Sep 2023 – Sep 2024</span><h3>Graphic Designer</h3><span class="xp-place">Dr Print</span><p>Prepared print layouts and production-ready artwork, with attention to technical accuracy and finished quality.</p></div>
-      <div class="xp-item xp-now reveal"><span class="xp-years">Jan 2023 – Present</span><h3>Freelance Graphic Designer</h3><span class="xp-place">Self-employed</span><p>Working directly with clients on brand identities, social content and presentations — from initial brief through final delivery.</p></div>
+      <div class="xp-item xp-now reveal"><span class="xp-years">Sep 2026 – Present</span><h3>Art Director</h3><span class="xp-place">Cody</span><p>Direct the visual development of brand and campaign work.</p></div>
+      <div class="xp-item xp-now reveal"><span class="xp-years">Sep 2026 – Present</span><h3>Senior Graphic Designer</h3><span class="xp-place">Tee8</span><p>Develop concepts and execute design for client campaigns.</p></div>
+      <div class="xp-item reveal"><span class="xp-years">Jan 2026 – Jul 2026</span><h3>Graphic Designer <span style="color:var(--muted); font-size:0.7em;">(Part-time)</span></h3><span class="xp-place">B Media</span><p>Created brand and social assets for agency clients.</p></div>
+      <div class="xp-item reveal"><span class="xp-years">Jan 2026 – Mar 2026</span><h3>Graphic Designer <span style="color:var(--muted); font-size:0.7em;">(Full-time)</span></h3><span class="xp-place">Tarek Nour Communications</span><p>Designed advertising and campaign materials for print and social.</p></div>
+      <div class="xp-item reveal"><span class="xp-years">Sep 2025 – Feb 2026</span><h3>Design Team Lead</h3><span class="xp-place">OCD Company</span><p>Led the design team and owned the brand's visual output.</p></div>
+      <div class="xp-item reveal"><span class="xp-years">Sep 2023 – Sep 2024</span><h3>Graphic Designer</h3><span class="xp-place">Via Advertising Agency</span><p>Produced identity, layout and advertising work for agency clients.</p></div>
+      <div class="xp-item xp-now reveal"><span class="xp-years">Jan 2023 – Present</span><h3>Graphic Designer</h3><span class="xp-place">Dr Print</span><p>Prepared print layouts and production-ready artwork.</p></div>
+      <div class="xp-item xp-now reveal"><span class="xp-years">Jan 2023 – Present</span><h3>Freelance Graphic Designer</h3><span class="xp-place">Self-employed</span><p>Brand identities, social content and presentations for direct clients.</p></div>
     </div>
   </div>
 </section>
@@ -1284,7 +1310,7 @@ h2.split-lines > span > span{display:block}
     <div class="case-study-inner reveal">
       <span class="kicker">Selected Case Study</span>
       <h2>Here to Heal</h2>
-      <p>Identity direction, Egyptian visual language and applications developed as one connected brand system.</p>
+      <p>Egypt has long been a place people travel to heal, yet most medical identities could belong to any country. I built one that feels Egyptian before it explains itself: not the Egypt of postcards, but the one of crowded streets, signs and textures, where the clash of ancient and modern becomes the character. The symbol joins the ankh, the Eye of Horus and the letter H, and the wordmark reinterprets ancient letterforms in a modern form.</p>
       <a class="btn-ghost" href="#branding">Explore the project ↑</a>
     </div>
   </div>
@@ -1377,7 +1403,7 @@ h2.split-lines > span > span{display:block}
       <h2>Seen Through The Lens.</h2>
       <p style="max-width:620px; margin:18px auto 0; color:var(--muted); font-size:18px;">Image-led work where the photograph carries the story and the design frames it.</p>
     </div>
-    <div class="ph-label reveal"><span>MG Hotels &amp; Resorts &middot; LORINO Medical Wear</span></div>
+    <div class="ph-label reveal"><span>MG Hotels &amp; Resorts &middot; LORINO Medical Wear &mdash; Photography and design for social content</span></div>
   </div>
   <div class="deck-wrap">
     <button class="deck-nav prev" id="photoPrev" aria-label="Previous">&#8249;</button>
@@ -1418,7 +1444,7 @@ h2.split-lines > span > span{display:block}
         <div class="kpi-card"><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><span class="kpi-number" data-count data-target="70" data-suffix="+">70</span><span class="kpi-label">Campaigns Delivered</span></div>
         <div class="kpi-card"><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg></span><span class="kpi-number" data-count data-target="40" data-suffix="+">40</span><span class="kpi-label">Brands Built</span></div>
         <div class="kpi-card"><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></span><span class="kpi-number" data-count data-target="6">6</span><span class="kpi-label">Core Disciplines</span></div>
-        <div class="kpi-card"><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span class="kpi-number" data-count data-target="4" data-suffix="+">4</span><span class="kpi-label">Years of Experience</span></div>
+        <div class="kpi-card"><span class="kpi-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><span class="kpi-number" data-count data-target="5" data-suffix="+">5</span><span class="kpi-label">Years of Experience</span></div>
       </div>
     </div>
   </div>
