@@ -915,8 +915,51 @@ h2.split-lines > span > span{display:block}
   #realsite #about .about-star{ left:50%; width:min(96%,520px); opacity:.35; }
 }
 </style>
+<style id="sprint-1">
+/* Sprint 1: clear entry points inside the existing visual experience. Effects untouched. */
+.s1-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(20px,4vw,56px);font-family:'Space Grotesk',sans-serif;background:linear-gradient(180deg,rgba(5,7,15,.72),rgba(5,7,15,0));}
+.s1-brand{color:#f4efe6;text-decoration:none;font-size:11px;letter-spacing:.34em;text-transform:uppercase;white-space:nowrap}
+.s1-brand b{color:var(--gold);font-weight:500}
+.s1-links{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px)}
+.s1-links a{color:rgba(244,239,230,.78);text-decoration:none;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;transition:color .3s ease}
+.s1-links a:hover,.s1-links a:focus-visible{color:var(--gold)}
+.s1-links .s1-start{border:1px solid rgba(240,168,63,.65);color:var(--gold);padding:9px 15px}
+.s1-links .s1-start:hover{background:var(--gold);color:#1a1204}
+.s1-availability{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:8px 14px;border:1px solid rgba(240,168,63,.38);border-radius:999px;color:rgba(244,239,230,.86);font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.08em;background:rgba(5,7,15,.28);backdrop-filter:blur(6px)}
+.s1-availability i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(240,168,63,.9)}
+.s1-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.s1-cta{display:inline-block;font-family:'Space Grotesk',sans-serif;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:15px 24px;transition:transform .35s ease,background .35s ease,color .35s ease,border-color .35s ease}
+.s1-cta-primary{background:var(--gold);color:#1a1204}
+.s1-cta-primary:hover{transform:translateY(-2px);background:#f6bd63}
+.s1-cta-ghost{border:1px solid rgba(244,239,230,.32);color:#f4efe6;background:rgba(5,7,15,.18)}
+.s1-cta-ghost:hover{transform:translateY(-2px);border-color:var(--gold);color:var(--gold)}
+.s1-craft-note{max-width:620px;margin:18px auto 0;color:var(--muted);font-size:18px;line-height:1.6}
+#work,#presentations,#about,#contact{scroll-margin-top:76px}
+@media(max-width:760px){
+  .s1-nav{padding:13px 16px;gap:12px}
+  .s1-brand{font-size:10px;letter-spacing:.24em}
+  .s1-links{gap:13px}
+  .s1-links a{font-size:9.5px;letter-spacing:.14em}
+  .s1-links .s1-hide-mobile{display:none}
+  .s1-links .s1-start{padding:8px 10px}
+  .s1-availability{font-size:10.5px}
+  .s1-ctas{gap:10px}
+  .s1-cta{padding:14px 18px}
+}
+@media(prefers-reduced-motion:reduce){.s1-cta,.s1-links a{transition:none}}
+</style>
 </head>
-<body class="is-loading"><script id="missing-node-shim">
+<body class="is-loading">
+<nav class="s1-nav" aria-label="Primary">
+  <a class="s1-brand" href="#top" aria-label="SEIFSIDE — back to top">SEIF<b>SIDE</b></a>
+  <div class="s1-links">
+    <a href="#work">Work</a>
+    <a href="#presentations" class="s1-hide-mobile">Case Studies</a>
+    <a href="#about" class="s1-hide-mobile">About</a>
+    <a href="#contact">Contact</a>
+    <a class="s1-start" href="https://wa.me/201221119271" target="_blank" rel="noopener">Start a project</a>
+  </div>
+</nav><script id="missing-node-shim">
 (function(){
   var MISSING=['cursorGlow','mobilePanel','moreWork','moreWorkBtn','navToggle','ptBar','ptSkip','scrollNudge','scrollProgress','siteNav','splash'];
   function ensure(){
@@ -988,12 +1031,17 @@ h2.split-lines > span > span{display:block}
 })();
 </script>
 
-<main>
+<main id="top">
   <section class="hero">
     <div class="wrap">
-      <div class="kicker">SEIFSIDE — SENIOR GRAPHIC DESIGNER / ART DIRECTOR</div>
+      <div class="kicker">SEIF AHMED — SEIFSIDE · CAIRO, EGYPT</div>
       <h1>I shape brands<br>people <b>remember.</b></h1>
-      <p class="lede fade">I lead creative direction across brand identities and campaigns — turning business objectives into clear concepts, distinctive visual systems and consistent execution.</p>
+      <p class="lede fade">Senior Graphic Designer / Art Director. I build visual identities and campaigns people recognise in three seconds — in the feed, on the shelf, on the street.</p>
+      <div class="s1-availability fade"><i aria-hidden="true"></i>Available for freelance &amp; long-term collaborations</div>
+      <div class="s1-ctas fade">
+        <a class="s1-cta s1-cta-primary" href="https://wa.me/201221119271" target="_blank" rel="noopener">Start a project</a>
+        <a class="s1-cta s1-cta-ghost" href="#presentations">View case studies</a>
+      </div>
       <div class="meta fade">
         <div><b>5+</b>Years of experience</div>
       </div>
@@ -1046,7 +1094,7 @@ h2.split-lines > span > span{display:block}
     <div class="about-copy reveal reveal-delay-1">
         <span class="kicker">About</span>
         <h2>Direction With A Clear Point Of View.</h2>
-        <p class="lede">Brand identity designer with 5 years across agencies and freelance work. I take briefs from strategy to concept to final execution, and led the design team at OCD Company. Strongest in Arabic and bilingual brand systems.</p>
+        <p class="lede">Brand identity designer with 5+ years across agencies and freelance work. I take briefs from strategy to concept to final execution, and led the design team at OCD Company. Strongest in Arabic and bilingual brand systems.</p>
         <p>I lead the visual development of projects from the first creative direction through to the final execution, bringing a consistent point of view to every format.</p>
         <p>My work spans brand systems, campaign visuals and digital communication — connecting ideas to the way people experience a brand.</p>
         <span class="signoff">Every pixel has a reason.</span>
@@ -1196,8 +1244,9 @@ h2.split-lines > span > span{display:block}
 <section id="manipulation">
   <div class="container">
     <div class="eyebrow-title reveal">
-      <span class="kicker">Craft</span>
-      <h2>Additional Creative Work</h2>
+      <span class="kicker">Compositing / Key Visual</span>
+      <h2>Built to Show the Merge</h2>
+      <p class="s1-craft-note">Personal key visuals where the craft is the point: separate elements, one believable scene.</p>
     </div>
 
     <div class="manip-grid">
@@ -1495,7 +1544,7 @@ h2.split-lines > span > span{display:block}
     <div class="contact-links reveal">
       <a href="https://wa.me/201221119271" target="_blank" rel="noopener">Start a Project</a>
       <a href="https://wa.me/201221119271" target="_blank" rel="noopener">WhatsApp</a>
-      <a href="mailto:seiffahmedd11@gmail.com">Email Me</a>
+      <a href="mailto:seiffahmedd11@gmail.com">seiffahmedd11@gmail.com</a>
       <a href="https://www.behance.net/seifahmed98" target="_blank" rel="noopener">View Behance</a>
       <a href="https://tr.ee/G9HX7dQdcG" target="_blank" rel="noopener">Facebook</a>
       <a href="https://www.instagram.com/seif_designer17" target="_blank" rel="noopener">Instagram</a>
