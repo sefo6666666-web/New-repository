@@ -948,6 +948,36 @@ h2.split-lines > span > span{display:block}
 }
 @media(prefers-reduced-motion:reduce){.s1-cta,.s1-links a{transition:none}}
 </style>
+<style id="mobile-polish">
+/* Mobile polish: tap targets + no horizontal overflow. Desktop and effects untouched. */
+@media(max-width:760px){
+  .s1-nav{max-width:100vw;box-sizing:border-box}
+  .s1-links a{display:inline-flex;align-items:center;min-height:40px}
+  .s1-brand{display:inline-flex;align-items:center;min-height:40px}
+  .s1-availability{max-width:100%;box-sizing:border-box;flex-wrap:wrap;line-height:1.45}
+  .s1-availability i{flex:0 0 auto}
+  .s1-ctas{flex-direction:column;align-items:stretch;max-width:420px}
+  .s1-cta{display:flex;align-items:center;justify-content:center;min-height:52px;box-sizing:border-box;text-align:center}
+  #social-designs .sp-rail{max-width:100%;overscroll-behavior-x:contain;scrollbar-width:none}
+  #social-designs .sp-item{min-height:44px;align-items:center;padding-top:10px;padding-bottom:10px}
+  #social-designs .sp-item::after{bottom:1px}
+  .deck-nav,#social-designs .deck-nav,#photography .deck-nav{min-width:44px;min-height:44px}
+}
+@media(max-width:480px){
+  .s1-nav{padding:8px 12px;gap:8px}
+  .s1-brand{font-size:9.5px;letter-spacing:.16em}
+  .s1-links{gap:9px}
+  .s1-links a{font-size:9px;letter-spacing:.08em}
+  .s1-links .s1-start{padding:8px 9px;white-space:nowrap}
+  .s1-availability{font-size:10px;letter-spacing:.04em;padding:8px 12px;border-radius:18px}
+  .s1-ctas{max-width:none}
+}
+@media(max-width:360px){
+  .s1-links{gap:7px}
+  .s1-links a{letter-spacing:.05em}
+  .s1-brand{letter-spacing:.12em}
+}
+</style>
 </head>
 <body class="is-loading">
 <nav class="s1-nav" aria-label="Primary">
